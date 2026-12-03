@@ -44,12 +44,10 @@ var css='.tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}@med
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var ov=document.createElement('div');ov.className='tl-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
 ov.innerHTML='<form class="tl-gate" novalidate><div class="tl-gh"><span class="lk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Nhập thông tin để xem tài liệu</b><small class="tl-d"></small></div><button type="button" class="x" aria-label="Đóng">×</button></div>'+
-'<div class="tl-gb"><p>Điền 3 bước bên dưới là đọc được tài liệu ngay trên web.</p>'+
-'<label>① Họ và tên<input name="name" autocomplete="name" required></label>'+
+'<div class="tl-gb"><p>Điền thông tin bên dưới là đọc được tài liệu ngay trên web.</p>'+
+'<label>Họ và tên<input name="name" autocomplete="name" required></label>'+
 '<label>Số điện thoại (Zalo)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>'+
-'<label>② Bạn học tiếng Anh để làm gì?<select name="goal" required><option value="">Chọn mục đích học</option><option>Giao tiếp đời sống, du lịch</option><option>Công việc, phỏng vấn, thăng tiến</option><option>Định cư, du học</option><option>Sửa phát âm</option><option>Mất gốc, học lại từ đầu</option><option>Cho con học</option></select></label>'+
-'<label>③ Link bình luận nhận tài liệu</label><div class="tl-step"><b class="n">!</b><div>Bình luận <b>"Nhận tài liệu"</b> dưới bài viết của Cô Lucy, rồi dán link bình luận vào đây.<br><a class="tl-post" href="#" target="_blank" rel="noopener">Mở bài viết để bình luận ↗</a></div></div>'+
-'<input name="fb" type="url" inputmode="url" placeholder="https://www.facebook.com/..." required aria-label="Link bình luận"><div class="tl-hint">Cách lấy link: bấm vào thời gian dưới bình luận (vd: "2 phút") rồi sao chép địa chỉ, hoặc nhấn giữ bình luận → Sao chép liên kết.</div>'+
+'<label>Bạn học tiếng Anh để làm gì?<select name="goal" required><option value="">Chọn mục đích học</option><option>Giao tiếp đời sống, du lịch</option><option>Công việc, phỏng vấn, thăng tiến</option><option>Định cư, du học</option><option>Sửa phát âm</option><option>Mất gốc, học lại từ đầu</option><option>Cho con học</option></select></label>'+
 '<button type="submit">📖 Xem tài liệu ngay</button><div class="tl-er" role="alert"></div>'+
 '<div class="tl-pv"><span>🛡️</span><span>LEC chỉ dùng thông tin này để gửi tài liệu và tư vấn, không chia sẻ cho bên thứ ba.</span></div></div></form>';
 document.body.appendChild(ov);
@@ -65,15 +63,14 @@ var close=function(){ov.classList.remove('on')};
 ov.querySelector('.x').onclick=close;ov.addEventListener('click',function(e){if(e.target===ov)close()});addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 var key=function(d){return 'lec_tl_'+d.title.replace(/\W+/g,'').slice(0,40)};
 window.lecOpenDoc=function(d){cur=d;if(ls(key(d))&&d.book){openBook(d);return}if(ls(key(d))){var w=window.open(d.url,'_blank','noopener');if(!w)location.href=d.url;return}
- ov.querySelector('.tl-d').textContent=d.title;ov.querySelector('.tl-post').href=d.post||FANPAGE;gf.fb.value='';
+ ov.querySelector('.tl-d').textContent=d.title;
  try{var me=JSON.parse(ls('lec_tl_me')||'{}');['name','phone','goal'].forEach(function(k){if(me[k]&&!gf[k].value)gf[k].value=me[k]})}catch(e){}
 er.style.display='none';ov.classList.add('on');setTimeout(function(){gf.name.focus()},50)};
 gf.addEventListener('submit',function(e){e.preventDefault();var d=Object.fromEntries(new FormData(gf));
- var fu=(d.fb||'').trim();var fbok=/^https?:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.com)\//i.test(fu)&&(/[?&](comment_id|reply_comment_id)=\d+/.test(fu)||/\/share\/c\/[A-Za-z0-9]+/.test(fu)||/\/comments?\/\d+/.test(fu));
- var bad=!d.name.trim()?'Bạn nhập họ tên nhé.':!/^(\+?84|0)[0-9 .]{8,12}$/.test(d.phone.trim())?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!d.goal?'Bạn chọn mục đích học nhé.':!fbok?'Link chưa đúng: đây phải là link BÌNH LUẬN của bạn (có chữ comment_id hoặc /share/c/), không phải link bài viết. Bạn bấm vào thời gian dưới bình luận hoặc nhấn giữ bình luận → Sao chép liên kết nhé.':!d.name.trim()?'Bạn nhập họ tên nhé.':!/^(\+?84|0)[0-9 .]{8,12}$/.test(d.phone.trim())?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!d.goal?'Bạn chọn mục tiêu học để LEC gửi đúng tài liệu nhé.':'';
+ var bad=!d.name.trim()?'Bạn nhập họ tên nhé.':!/^(\+?84|0)[0-9 .]{8,12}$/.test(d.phone.trim())?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!d.goal?'Bạn chọn mục đích học nhé.':'';
  if(bad){er.textContent=bad;er.style.display='block';er.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  var w=cur.book?null:window.open('about:blank','_blank');var b=gf.querySelector('button[type=submit]');b.disabled=true;b.textContent='Đang mở tài liệu…';
- post({action:'leads',id:uid(),vid:vid,mode:'tai-lieu',name:d.name.trim(),phone:d.phone.trim(),course:'[Trang chính] Tài liệu: '+cur.title+' · Mục tiêu: '+d.goal+' · Link bình luận: '+d.fb.trim().slice(0,400),visit:visit}).catch(function(){})
+ post({action:'leads',id:uid(),vid:vid,mode:'tai-lieu',name:d.name.trim(),phone:d.phone.trim(),course:'[Trang chính] Tài liệu: '+cur.title+' · Mục tiêu: '+d.goal,visit:visit}).catch(function(){})
  .finally(function(){ls(key(cur),'1');ls('lec_tl_me',JSON.stringify({name:d.name,phone:d.phone,goal:d.goal}));close();b.disabled=false;b.textContent='📖 Xem tài liệu ngay';if(cur.book)openBook(cur);else go(cur,w)})});
 
 /* ===== Sách lật: chỉ hiển thị ảnh từng trang (không có file PDF, không nút tải) ===== */
