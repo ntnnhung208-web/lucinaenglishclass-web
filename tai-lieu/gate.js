@@ -1,8 +1,10 @@
 /* LEC · Kho tài liệu tặng + khung nhập thông tin (dùng chung cho trang chủ và trang /tai-lieu/)
    Thêm / sửa tài liệu trong mảng LEC_DOCS bên dưới.
    post: link bài viết Facebook để khách bình luận nhận tài liệu (bỏ trống = fanpage Lucina English Class).
+   book:'ma-sach' = đọc dạng sách lật trên web (ảnh trong tai-lieu/sach/ma-sach, tạo bằng tai-lieu/tools/pdf2book.py), không cho tải về.
    lock:true = tạm khóa (hiện mờ + ổ khóa, không bấm được). Xóa lock:true khi đã đẩy tài liệu vào. */
 var LEC_DOCS=[
+ {cat:'Phát âm',icon:'👄',title:'Bảng 44 âm IPA tiếng Anh cho người mất gốc',desc:'12 nguyên âm đơn, 8 nguyên âm đôi, 24 phụ âm. Mỗi âm có ảnh khẩu hình, cách phát âm, từ ví dụ và lỗi người Việt hay gặp.',type:'Sách lật · 13 trang',book:'bang-44-am-ipa'},
  {cat:'Phát âm',icon:'🔤',title:'Bộ luyện 44 âm IPA có video khẩu hình',desc:'Nguyên âm, phụ âm theo cặp, nghe và chọn từ đúng. Có video khẩu hình từng âm.',type:'Web luyện tập',url:'https://e4b.lucinaenglishclass.com/thuc-hanh/chang-0/',lock:true},
  {cat:'Mất gốc',icon:'🌱',title:'Pre-A1: 49 bài xây lại nền tảng',desc:'Bảng chữ cái, số đếm, đại từ, mẫu câu cơ bản. Mỗi bài có audio và bài luyện.',type:'Web luyện tập',url:'https://e4b.lucinaenglishclass.com/thuc-hanh/a0/',lock:true},
  {cat:'Giao tiếp',icon:'👋',title:'Nice to Meet You: chào hỏi & giới thiệu tên',desc:'Bài thực hành E4B Chặng 1 · Lesson 1: từ, cụm từ, câu, luyện nghe, kiểm tra và trò chơi.',type:'Web luyện tập',url:'https://thuchanh.lucinaenglishclass.com/c1/bai-01/',lock:true},
@@ -42,13 +44,12 @@ var css='.tl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}@med
 var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 var ov=document.createElement('div');ov.className='tl-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
 ov.innerHTML='<form class="tl-gate" novalidate><div class="tl-gh"><span class="lk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Nhập thông tin để xem tài liệu</b><small class="tl-d"></small></div><button type="button" class="x" aria-label="Đóng">×</button></div>'+
-'<div class="tl-gb"><div class="tl-step"><b class="n">1</b><div><b>Bình luận "Nhận tài liệu"</b> dưới bài viết của Cô Lucy trên Facebook.<br><a class="tl-post" href="#" target="_blank" rel="noopener">Mở bài viết để bình luận ↗</a></div></div>'+
-'<div class="tl-step" style="background:#F6F0FC;border-color:#C9A6E6"><b class="n" style="background:#5D0390">2</b><div><b>Dán link bình luận của bạn</b> và điền thông tin bên dưới để mở tài liệu.</div></div>'+
-'<label>Link bình luận của bạn<input name="fb" type="url" inputmode="url" placeholder="https://www.facebook.com/..." required><div class="tl-hint">Cách lấy link: bấm vào thời gian bên dưới bình luận của bạn (vd: "2 phút") rồi sao chép địa chỉ, hoặc nhấn giữ bình luận → Sao chép liên kết.</div></label>'+
-'<label>Họ và tên<input name="name" autocomplete="name" required></label>'+
-'<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>'+
+'<div class="tl-gb"><p>Điền 3 bước bên dưới là đọc được tài liệu ngay trên web.</p>'+
+'<label>① Họ và tên<input name="name" autocomplete="name" required></label>'+
 '<label>Số điện thoại (Zalo)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>'+
-'<label>Bạn học tiếng Anh để làm gì?<select name="goal" required><option value="">Chọn mục tiêu</option><option>Giao tiếp đời sống, du lịch</option><option>Công việc, phỏng vấn, thăng tiến</option><option>Định cư, du học</option><option>Sửa phát âm</option><option>Mất gốc, học lại từ đầu</option></select></label>'+
+'<label>② Bạn học tiếng Anh để làm gì?<select name="goal" required><option value="">Chọn mục đích học</option><option>Giao tiếp đời sống, du lịch</option><option>Công việc, phỏng vấn, thăng tiến</option><option>Định cư, du học</option><option>Sửa phát âm</option><option>Mất gốc, học lại từ đầu</option><option>Cho con học</option></select></label>'+
+'<label>③ Link bình luận nhận tài liệu</label><div class="tl-step"><b class="n">!</b><div>Bình luận <b>"Nhận tài liệu"</b> dưới bài viết của Cô Lucy, rồi dán link bình luận vào đây.<br><a class="tl-post" href="#" target="_blank" rel="noopener">Mở bài viết để bình luận ↗</a></div></div>'+
+'<input name="fb" type="url" inputmode="url" placeholder="https://www.facebook.com/..." required aria-label="Link bình luận"><div class="tl-hint">Cách lấy link: bấm vào thời gian dưới bình luận (vd: "2 phút") rồi sao chép địa chỉ, hoặc nhấn giữ bình luận → Sao chép liên kết.</div>'+
 '<button type="submit">📖 Xem tài liệu ngay</button><div class="tl-er" role="alert"></div>'+
 '<div class="tl-pv"><span>🛡️</span><span>LEC chỉ dùng thông tin này để gửi tài liệu và tư vấn, không chia sẻ cho bên thứ ba.</span></div></div></form>';
 document.body.appendChild(ov);
@@ -63,20 +64,58 @@ var go=function(d,w){if(w){w.location=d.url}else{location.href=d.url}};
 var close=function(){ov.classList.remove('on')};
 ov.querySelector('.x').onclick=close;ov.addEventListener('click',function(e){if(e.target===ov)close()});addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 var key=function(d){return 'lec_tl_'+d.title.replace(/\W+/g,'').slice(0,40)};
-window.lecOpenDoc=function(d){cur=d;if(ls(key(d))){var w=window.open(d.url,'_blank','noopener');if(!w)location.href=d.url;return}
+window.lecOpenDoc=function(d){cur=d;if(ls(key(d))&&d.book){openBook(d);return}if(ls(key(d))){var w=window.open(d.url,'_blank','noopener');if(!w)location.href=d.url;return}
  ov.querySelector('.tl-d').textContent=d.title;ov.querySelector('.tl-post').href=d.post||FANPAGE;gf.fb.value='';
- try{var me=JSON.parse(ls('lec_tl_me')||'{}');['name','email','phone','goal'].forEach(function(k){if(me[k]&&!gf[k].value)gf[k].value=me[k]})}catch(e){}
+ try{var me=JSON.parse(ls('lec_tl_me')||'{}');['name','phone','goal'].forEach(function(k){if(me[k]&&!gf[k].value)gf[k].value=me[k]})}catch(e){}
 er.style.display='none';ov.classList.add('on');setTimeout(function(){gf.name.focus()},50)};
 gf.addEventListener('submit',function(e){e.preventDefault();var d=Object.fromEntries(new FormData(gf));
  var fu=(d.fb||'').trim();var fbok=/^https?:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.com)\//i.test(fu)&&(/[?&](comment_id|reply_comment_id)=\d+/.test(fu)||/\/share\/c\/[A-Za-z0-9]+/.test(fu)||/\/comments?\/\d+/.test(fu));
- var bad=!fbok?'Link chưa đúng: đây phải là link BÌNH LUẬN của bạn (có chữ comment_id hoặc /share/c/), không phải link bài viết. Bạn bấm vào thời gian dưới bình luận hoặc nhấn giữ bình luận → Sao chép liên kết nhé.':!d.name.trim()?'Bạn nhập họ tên nhé.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email.trim())?'Email chưa đúng, bạn kiểm tra lại nhé.':!/^(\+?84|0)[0-9 .]{8,12}$/.test(d.phone.trim())?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!d.goal?'Bạn chọn mục tiêu học để LEC gửi đúng tài liệu nhé.':'';
+ var bad=!d.name.trim()?'Bạn nhập họ tên nhé.':!/^(\+?84|0)[0-9 .]{8,12}$/.test(d.phone.trim())?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!d.goal?'Bạn chọn mục đích học nhé.':!fbok?'Link chưa đúng: đây phải là link BÌNH LUẬN của bạn (có chữ comment_id hoặc /share/c/), không phải link bài viết. Bạn bấm vào thời gian dưới bình luận hoặc nhấn giữ bình luận → Sao chép liên kết nhé.':!d.name.trim()?'Bạn nhập họ tên nhé.':!/^(\+?84|0)[0-9 .]{8,12}$/.test(d.phone.trim())?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!d.goal?'Bạn chọn mục tiêu học để LEC gửi đúng tài liệu nhé.':'';
  if(bad){er.textContent=bad;er.style.display='block';er.scrollIntoView({block:'nearest',behavior:'smooth'});return}
- var w=window.open('about:blank','_blank');var b=gf.querySelector('button[type=submit]');b.disabled=true;b.textContent='Đang mở tài liệu…';
- post({action:'leads',id:uid(),vid:vid,mode:'tai-lieu',name:d.name.trim(),phone:d.phone.trim(),email:d.email.trim(),course:'[Trang chính] Tài liệu: '+cur.title+' · Mục tiêu: '+d.goal+' · Link bình luận: '+d.fb.trim().slice(0,400),visit:visit}).catch(function(){})
- .finally(function(){ls(key(cur),'1');ls('lec_tl_me',JSON.stringify({name:d.name,email:d.email,phone:d.phone,goal:d.goal}));close();b.disabled=false;b.textContent='📖 Xem tài liệu ngay';go(cur,w)})});
+ var w=cur.book?null:window.open('about:blank','_blank');var b=gf.querySelector('button[type=submit]');b.disabled=true;b.textContent='Đang mở tài liệu…';
+ post({action:'leads',id:uid(),vid:vid,mode:'tai-lieu',name:d.name.trim(),phone:d.phone.trim(),course:'[Trang chính] Tài liệu: '+cur.title+' · Mục tiêu: '+d.goal+' · Link bình luận: '+d.fb.trim().slice(0,400),visit:visit}).catch(function(){})
+ .finally(function(){ls(key(cur),'1');ls('lec_tl_me',JSON.stringify({name:d.name,phone:d.phone,goal:d.goal}));close();b.disabled=false;b.textContent='📖 Xem tài liệu ngay';if(cur.book)openBook(cur);else go(cur,w)})});
+
+/* ===== Sách lật: chỉ hiển thị ảnh từng trang (không có file PDF, không nút tải) ===== */
+var BASE=(document.currentScript&&document.currentScript.src||location.href).replace(/[^\/]*$/,'');
+var bcss='.tl-bk{position:fixed;inset:0;z-index:90;background:#1A1230;display:none;flex-direction:column;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.tl-bk.on{display:flex}'+
+'.tl-bkh{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#2A1645}.tl-bkh b{flex:1;font-size:16px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tl-bkh .pn{font-weight:700;color:#E3D3F5;font-size:14px;white-space:nowrap}'+
+'.tl-bkh button{background:rgba(255,255,255,.14);border:0;color:#fff;width:40px;height:40px;border-radius:12px;font-size:22px;cursor:pointer}'+
+'.tl-bks{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;padding:12px}'+
+'.tl-bks .pg{background:#fff;overflow:hidden}.tl-bks .pg img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;-webkit-user-drag:none}'+
+'.tl-bks .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}.tl-bks .wm span{transform:rotate(-30deg);color:rgba(93,3,144,.10);font-weight:900;font-size:clamp(14px,3vw,24px);text-align:center;line-height:1.4}'+
+'.tl-bkf{display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 14px}.tl-bkf button{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;background:#F7941D;color:#2A1300}.tl-bkf button.g{background:rgba(255,255,255,.14);color:#fff}'+
+'.tl-zm{position:absolute;inset:0;overflow:auto;background:#1A1230;z-index:5;padding:12px;display:none}.tl-zm.on{display:block}.tl-zm>div{position:relative;max-width:980px;margin:0 auto;background:#fff}@media (max-width:819px){.tl-zm>div{width:200%;max-width:none}}.tl-zm img{width:100%;display:block;pointer-events:none}'+
+'.tl-bkl{color:#E3D3F5;font-weight:700}@media print{body *{display:none!important}}';
+var bst=document.createElement('style');bst.textContent=bcss;document.head.appendChild(bst);
+var bk=document.createElement('div');bk.className='tl-bk';bk.setAttribute('role','dialog');bk.setAttribute('aria-modal','true');
+bk.innerHTML='<div class="tl-bkh"><b></b><span class="pn"></span><button type="button" class="bz" aria-label="Phóng to trang" title="Phóng to trang">🔍</button><button type="button" class="bx" aria-label="Đóng">×</button></div><div class="tl-bks"></div><div class="tl-bkf"><button type="button" class="g bp">‹ Trang trước</button><button type="button" class="bn">Trang sau ›</button></div>';
+document.body.appendChild(bk);
+['contextmenu','dragstart','copy'].forEach(function(t){bk.addEventListener(t,function(e){e.preventDefault()})});
+var pf=null,loadPF=null;
+function needPF(){return loadPF||(loadPF=new Promise(function(ok,no){if(window.St)return ok();var x=document.createElement('script');x.src=BASE+'page-flip.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)}))}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function closeBook(){bk.classList.remove('on');document.body.style.overflow='';if(pf){try{pf.destroy()}catch(e){}pf=null}bk.querySelector('.tl-bks').innerHTML=''}
+bk.querySelector('.bx').onclick=closeBook;addEventListener('keydown',function(e){if(!bk.classList.contains('on'))return;if(e.key==='Escape')closeBook();if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft'&&pf)pf.flipPrev();if((e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
+bk.querySelector('.bz').onclick=function(){var z=bk.querySelector('.tl-zm');if(!z||!pf)return;if(z.classList.toggle('on')){var i=pf.getCurrentPageIndex(),im=bk.querySelectorAll('.tl-bks .pg img')[i];z.innerHTML='<div><img src="'+(im?im.src:'')+'" alt="" draggable="false">'+z.dataset.wm+'</div>';z.scrollTop=0;z.scrollLeft=0;this.textContent='↩'}else this.textContent='🔍'};
+bk.querySelector('.bp').onclick=function(){if(pf)pf.flipPrev()};bk.querySelector('.bn').onclick=function(){if(pf)pf.flipNext()};
+function openBook(d){var dir=BASE+'sach/'+d.book+'/',stage=bk.querySelector('.tl-bks'),pn=bk.querySelector('.pn');
+ bk.querySelector('.tl-bkh b').textContent=d.title;pn.textContent='';stage.innerHTML='<span class="tl-bkl">Đang mở sách…</span>';bk.classList.add('on');document.body.style.overflow='hidden';
+ var me={};try{me=JSON.parse(ls('lec_tl_me')||'{}')}catch(e){}
+ var wm='<div class="wm"><span>Lucina English Class<br>'+esc(me.name||'')+'</span></div>';
+ Promise.all([fetch(dir+'book.json').then(function(r){return r.json()}),needPF()]).then(function(r){var m=r[0];
+  var aw=stage.clientWidth-24,ah=stage.clientHeight-24,two=innerWidth>=820,ratio=m.h/m.w;
+  var pw=Math.floor(Math.min(two?aw/2:aw,ah/ratio)),ph=Math.floor(pw*ratio);
+  var h='';for(var i=1;i<=m.pages;i++)h+='<div class="pg"><img src="'+dir+('00'+i).slice(-3)+'.webp" alt="Trang '+i+'" loading="'+(i<5?'eager':'lazy')+'" draggable="false">'+wm+'</div>';
+  stage.innerHTML='<div class="fb">'+h+'</div><div class="tl-zm"></div>';stage.querySelector('.tl-zm').dataset.wm=wm;bk.querySelector('.bz').textContent='🔍';
+  pf=new St.PageFlip(stage.querySelector('.fb'),{width:pw,height:ph,size:'fixed',showCover:true,usePortrait:true,maxShadowOpacity:.35,mobileScrollSupport:false,flippingTime:700});
+  pf.loadFromHTML(stage.querySelectorAll('.pg'));
+  var up=function(){pn.textContent='Trang '+(pf.getCurrentPageIndex()+1)+' / '+m.pages};up();pf.on('flip',up);
+ }).catch(function(){stage.innerHTML='<span class="tl-bkl">Chưa mở được sách. Bạn tải lại trang rồi thử lại nhé.</span>'})}
+window.lecOpenBook=openBook;
 window.lecRenderDocs=function(el,limit){var list=LEC_DOCS.slice(0,limit||LEC_DOCS.length);
  var LK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
- el.innerHTML=list.map(function(d,i){return '<button class="tlc'+(d.lock?' lk':'')+'" data-i="'+i+'" data-c="'+d.cat+'"'+(d.lock?' aria-disabled="true"':'')+'>'+(d.lock?'<span class="lkb">'+LK+'Tạm khóa</span>':'')+'<div class="cv"><i>'+d.cat+'</i><em>'+d.icon+'</em><b>'+d.title+'</b></div><div class="bd"><p>'+d.desc+'</p><div class="ft"><span>'+d.type+'</span><b>'+(d.lock?'Sắp mở':'Xem miễn phí →')+'</b></div></div></button>'}).join('');
+ el.innerHTML=list.map(function(d,i){return '<button class="tlc'+(d.lock?' lk':'')+'" data-i="'+i+'" data-c="'+d.cat+'"'+(d.lock?' aria-disabled="true"':'')+'>'+(d.lock?'<span class="lkb">'+LK+'Tạm khóa</span>':'')+'<div class="cv"><i>'+d.cat+'</i><em>'+d.icon+'</em><b>'+d.title+'</b></div><div class="bd"><p>'+d.desc+'</p><div class="ft"><span>'+d.type+'</span><b>'+(d.lock?'Sắp mở':d.book?'📖 Đọc ngay →':'Xem miễn phí →')+'</b></div></div></button>'}).join('');
  el.addEventListener('click',function(e){var c=e.target.closest('.tlc');if(c&&!c.classList.contains('lk'))window.lecOpenDoc(LEC_DOCS[+c.dataset.i])})};
 window.lecTrackVisit=function(medium,campaign){try{post(Object.assign({action:'visits',id:uid(),vid:vid},visit,{medium:medium,campaign:campaign||''})).catch(function(){})}catch(e){}};
 })();
