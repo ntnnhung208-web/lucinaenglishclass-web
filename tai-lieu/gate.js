@@ -86,7 +86,7 @@ var bcss='.tl-bk{position:fixed;inset:0;z-index:90;background:#1A1230;display:no
 '.tl-bkl{color:#E3D3F5;font-weight:700}@media print{body *{display:none!important}}';
 var bst=document.createElement('style');bst.textContent=bcss;document.head.appendChild(bst);
 var bk=document.createElement('div');bk.className='tl-bk';bk.setAttribute('role','dialog');bk.setAttribute('aria-modal','true');
-bk.innerHTML='<div class="tl-bkh"><b></b><span class="pn"></span><button type="button" class="bz" aria-label="Phóng to trang" title="Phóng to trang">🔍</button><button type="button" class="bx" aria-label="Đóng">×</button></div><div class="tl-bks"></div><div class="tl-bkf"><button type="button" class="g bp">‹ Trang trước</button><button type="button" class="bn">Trang sau ›</button></div>';
+bk.innerHTML='<div class="tl-bkh"><b></b><span class="pn"></span><button type="button" class="bs" aria-label="Bật/tắt tiếng lật trang" title="Bật/tắt tiếng lật trang">🔊</button><button type="button" class="bz" aria-label="Phóng to trang" title="Phóng to trang">🔍</button><button type="button" class="bx" aria-label="Đóng">×</button></div><div class="tl-bks"></div><div class="tl-bkf"><button type="button" class="g bp">‹ Trang trước</button><button type="button" class="bn">Trang sau ›</button></div>';
 document.body.appendChild(bk);
 ['contextmenu','dragstart','copy'].forEach(function(t){bk.addEventListener(t,function(e){e.preventDefault()})});
 var pf=null,loadPF=null;
@@ -94,6 +94,13 @@ function needPF(){return loadPF||(loadPF=new Promise(function(ok,no){if(window.S
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function closeBook(){bk.classList.remove('on');document.body.style.overflow='';if(pf){try{pf.destroy()}catch(e){}pf=null}bk.querySelector('.tl-bks').innerHTML=''}
 bk.querySelector('.bx').onclick=closeBook;addEventListener('keydown',function(e){if(!bk.classList.contains('on'))return;if(e.key==='Escape')closeBook();if(e.key==='ArrowRight'&&pf)pf.flipNext();if(e.key==='ArrowLeft'&&pf)pf.flipPrev();if((e.ctrlKey||e.metaKey)&&/^[sp]$/i.test(e.key))e.preventDefault()});
+var actx=null,sndOn=ls('lec_tl_snd')!=='0';
+function flipSnd(){if(!sndOn)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+ var sr=actx.sampleRate,d=.42,b=actx.createBuffer(1,Math.floor(sr*d),sr),c=b.getChannelData(0);
+ for(var i=0;i<c.length;i++){var t=i/sr,e=t<.03?t/.03:Math.exp(-(t-.03)*8);c[i]=(Math.random()*2-1)*e*(.55+.45*Math.abs(Math.sin(t*38)))}
+ var src=actx.createBufferSource();src.buffer=b;var bp=actx.createBiquadFilter();bp.type='bandpass';bp.frequency.setValueAtTime(1800,actx.currentTime);bp.frequency.linearRampToValueAtTime(3800,actx.currentTime+d);bp.Q.value=.7;
+ var hp=actx.createBiquadFilter();hp.type='highpass';hp.frequency.value=500;var g=actx.createGain();g.gain.value=.55;src.connect(bp);bp.connect(hp);hp.connect(g);g.connect(actx.destination);src.start()}catch(e){}}
+bk.querySelector('.bs').onclick=function(){sndOn=!sndOn;ls('lec_tl_snd',sndOn?'1':'0');this.textContent=sndOn?'🔊':'🔇'};
 bk.querySelector('.bz').onclick=function(){var z=bk.querySelector('.tl-zm');if(!z||!pf)return;if(z.classList.toggle('on')){var i=pf.getCurrentPageIndex(),im=bk.querySelectorAll('.tl-bks .pg img')[i];z.innerHTML='<div><img src="'+(im?im.src:'')+'" alt="" draggable="false">'+z.dataset.wm+'</div>';z.scrollTop=0;z.scrollLeft=0;this.textContent='↩'}else this.textContent='🔍'};
 bk.querySelector('.bp').onclick=function(){if(pf)pf.flipPrev()};bk.querySelector('.bn').onclick=function(){if(pf)pf.flipNext()};
 function openBook(d){var dir=BASE+'sach/'+d.book+'/',stage=bk.querySelector('.tl-bks'),pn=bk.querySelector('.pn');
@@ -107,7 +114,7 @@ function openBook(d){var dir=BASE+'sach/'+d.book+'/',stage=bk.querySelector('.tl
   stage.innerHTML='<div class="fb">'+h+'</div><div class="tl-zm"></div>';stage.querySelector('.tl-zm').dataset.wm=wm;bk.querySelector('.bz').textContent='🔍';
   pf=new St.PageFlip(stage.querySelector('.fb'),{width:pw,height:ph,size:'fixed',showCover:true,usePortrait:true,maxShadowOpacity:.35,mobileScrollSupport:false,flippingTime:700});
   pf.loadFromHTML(stage.querySelectorAll('.pg'));
-  var up=function(){pn.textContent='Trang '+(pf.getCurrentPageIndex()+1)+' / '+m.pages};up();pf.on('flip',up);
+  var up=function(){pn.textContent='Trang '+(pf.getCurrentPageIndex()+1)+' / '+m.pages};up();pf.on('flip',up);pf.on('changeState',function(e){if(e.data==='flipping')flipSnd()});bk.querySelector('.bs').textContent=sndOn?'🔊':'🔇';
  }).catch(function(){stage.innerHTML='<span class="tl-bkl">Chưa mở được sách. Bạn tải lại trang rồi thử lại nhé.</span>'})}
 window.lecOpenBook=openBook;
 window.lecRenderDocs=function(el,limit){var list=LEC_DOCS.slice(0,limit||LEC_DOCS.length);
