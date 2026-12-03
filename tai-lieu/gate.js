@@ -99,7 +99,7 @@ bk.querySelector('.bp').onclick=function(){if(pf)pf.flipPrev()};bk.querySelector
 function openBook(d){var dir=BASE+'sach/'+d.book+'/',stage=bk.querySelector('.tl-bks'),pn=bk.querySelector('.pn');
  bk.querySelector('.tl-bkh b').textContent=d.title;pn.textContent='';stage.innerHTML='<span class="tl-bkl">Đang mở sách…</span>';bk.classList.add('on');document.body.style.overflow='hidden';
  var me={};try{me=JSON.parse(ls('lec_tl_me')||'{}')}catch(e){}
- var wm='<div class="wm"><span>Lucina English Class<br>'+esc(me.name||'')+'</span></div>';
+ var wm='<div class="wm"><span>E4B Lucina English Class<br>'+esc(me.name||'')+'</span></div>';
  Promise.all([fetch(dir+'book.json').then(function(r){return r.json()}),needPF()]).then(function(r){var m=r[0];
   var aw=stage.clientWidth-24,ah=stage.clientHeight-24,two=innerWidth>=820,ratio=m.h/m.w;
   var pw=Math.floor(Math.min(two?aw/2:aw,ah/ratio)),ph=Math.floor(pw*ratio);
