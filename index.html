@@ -204,6 +204,21 @@ h3{font-size:21px;font-weight:800}
 .gl img{width:100%;height:100%;object-fit:cover;border-radius:18px}
 .gl .w{grid-column:span 2;grid-row:span 2}
 @media (max-width:860px){.gl{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+.dm a b em{font-style:normal;font-size:10.5px;font-weight:800;background:var(--o);color:#2A1300;padding:2px 7px;border-radius:999px;margin-left:4px}
+/* course carousel */
+#khoa-hoc .sh h2{font-size:clamp(36px,4.6vw,52px)}#khoa-hoc .lead{font-size:19px}
+.car{position:relative;margin-top:26px}
+.trk{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 4px 26px;scrollbar-width:none}.trk::-webkit-scrollbar{display:none}
+.trk .cc{flex:0 0 min(600px,88%);scroll-snap-align:start}
+.trk .cc:hover{transform:none}
+.cc .ct2{position:absolute;left:0;right:0;bottom:0;padding:48px 22px 18px;background:linear-gradient(180deg,rgba(40,8,70,0) 0%,rgba(40,8,70,.88) 62%);color:#fff}
+.cc .ct2 small{display:block;font-size:14px;font-weight:700;color:#FFD08A;letter-spacing:.02em}.cc .ct2 b{display:block;font-size:clamp(22px,2.4vw,29px);line-height:1.2;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.trk .cc h3{font-size:26px}.trk .cc p{font-size:17px}.trk .cc li{font-size:16.5px}.trk .cc .ft b{font-size:17px}
+.trk .cc .ft .btn{min-height:52px;padding:0 24px;font-size:16px}
+.cnav{display:flex;align-items:center;justify-content:center;gap:18px}.cn{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--p);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 10px 26px rgba(59,2,96,.22)}
+.dots{display:flex;justify-content:center;gap:8px}.dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:#D9CDEB;cursor:pointer;transition:all .3s}.dots button.on{width:28px;background:var(--o)}
+#flt1 em.nw{font-style:normal;background:var(--o);color:#2A1300;border-radius:999px;padding:2px 8px;font-size:12px;margin-left:4px}
+@media(max-width:640px){.trk .cc{flex-basis:88%}}
 /* faq */
 .fq{max-width:860px;margin:0 auto;display:grid;gap:12px}
 .fq details{background:#fff;border:1px solid var(--line);border-radius:18px;padding:0 22px}
@@ -262,11 +277,12 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px
 <a href="#hoc-vien"><b>Học viên nói gì</b><small>Video & cảm nhận thật</small></a>
 </div></div>
 <div class="dd"><button class="ni dt" type="button" aria-expanded="false">Chọn khóa học <i>▾</i></button><div class="dm mega">
-<div><span class="mh">Học cùng Cô Lucy · Online</span>
+<div><span class="mh">Học cùng Cô Lucy</span>
+<a href="https://dangkyhoc.lucinaenglishclass.com/lop-nhom-co-lucy/"><b>Lớp nhóm L500 qua Meet <em>Mới</em></b><small>Cô Lucy dạy trực tiếp · 10–12 bạn · khai giảng 04/01/2027</small></a>
 <a href="https://dangkyhoc.lucinaenglishclass.com/phat-am-21/"><b>21 Ngày Chinh Phục Phát Âm</b><small>21 bài · Quyền truy cập trọn đời</small></a>
 <a href="https://e4b.lucinaenglishclass.com/"><b>E4B · Giao tiếp full kỹ năng</b><small>Đời sống & Công việc · 140 bài + 95 bài tặng + 15 test</small></a></div>
 <div><span class="mh">Học cùng Giáo viên LEC</span>
-<a href="#khoa-hoc" data-flt="gv"><b>Giao tiếp full kỹ năng</b><small>Đời sống & Công việc · Zoom / tại cơ sở</small></a>
+<a href="#khoa-hoc" data-flt="gv"><b>Giao tiếp full kỹ năng · lớp 1-1</b><small>Đời sống & Công việc · 1h hoặc 1h30/buổi</small></a>
 <a href="#lo-trinh"><b>Lộ trình A0 → B2</b><small>Biết mình bắt đầu từ đâu</small></a>
 <a href="https://e4b.lucinaenglishclass.com/cach-hoc/"><b>Xem cách học E4B</b><small>Hành trình học thực tế</small></a></div>
 </div></div>
@@ -332,34 +348,39 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px
 </div></section>
 
 <section class="sec" id="khoa-hoc"><div class="wrap">
-<div class="sh"><div><p class="eb">Khóa học</p><h2>Chọn khóa <span class="hl">phù hợp với bạn</span></h2><p class="lead">Học cùng Cô Lucy theo lộ trình online, hoặc học lớp cùng giáo viên LEC theo lịch cố định.</p></div></div>
-<div class="flt" id="flt1" aria-label="Lọc khóa học"><button class="on" data-f="all">Tất cả</button><button data-f="lucy">Khóa học cùng Cô Lucy ▾</button><button data-f="gv">Khóa học cùng Giáo viên LEC</button></div>
-<div class="flt sub" id="flt2" hidden><button data-f="pa">Phát âm</button><button data-f="gt">Giao tiếp full kỹ năng (Đời sống & Công việc)</button></div>
-<h3 class="gh" data-g="lucy">Khóa học cùng Cô Lucy</h3>
-<div class="cg" data-g="lucy">
-<article class="cc rv" data-t="lucy pa">
-<div class="im"><img src="assets/3be114ed674a9fe47e7d76bb163517bb.jpg" alt="Khóa 21 Ngày Chinh Phục Phát Âm" loading="lazy" onerror="this.src='assets/lucy-avatar.jpg'"><div class="tg"><span class="o">Mới</span><span>Phát âm</span></div></div>
-<div class="bd"><h3>21 Ngày Chinh Phục Phát Âm cùng Cô Lucy</h3><p>Nói Chuẩn · Nói Hay · Nói Nhanh. Mỗi ngày 1 video ngắn: IPA, trọng âm, nối âm, ngắt nghỉ và ngữ điệu.</p>
-<ul><li>Video khẩu hình 44 âm và web luyện tai chấm điểm</li><li>Cô Lucy chấm chữa, chỉnh âm qua Zalo suốt khóa</li><li>Tặng 1 buổi Zoom chỉnh sửa, chữa bài cùng Cô Lucy</li></ul>
-<div class="ft"><div><small>Hình thức</small><b>Online · 21 bài<br>Quyền truy cập trọn đời</b></div><a class="btn btn-p" href="https://dangkyhoc.lucinaenglishclass.com/phat-am-21/">Chi tiết →</a></div></div>
+<div class="sh"><div><p class="eb">Khóa học</p><h2>Chọn khóa <span class="hl">phù hợp với bạn</span></h2><p class="lead">Học cùng Cô Lucy (lớp nhóm qua Meet hoặc online theo video), hoặc học 1-1 cùng giáo viên LEC theo lịch cố định.</p></div></div>
+<div class="flt" id="flt1" aria-label="Lọc khóa học"><button class="on" data-f="all">Tất cả</button><button data-f="lucy">Khóa học cùng Cô Lucy ▾</button><button data-f="nhom">Lớp nhóm cùng Cô Lucy qua Meet <em class="nw">Mới</em></button><button data-f="gv">Khóa học cùng Giáo viên LEC</button></div>
+<div class="flt sub" id="flt2" hidden><button data-f="pa">Phát âm</button><button data-f="gt">Giao tiếp full kỹ năng (Đời sống & Công việc)</button><button data-f="nhom">Lớp nhóm qua Meet</button></div>
+<div class="car" id="car" aria-roledescription="carousel" aria-label="Danh sách khóa học">
+<div class="trk" id="trk">
+<article class="cc" data-t="lucy nhom">
+<div class="im"><img src="assets/co-lucy-l500.jpg" alt="Cô Lucy – lớp nhóm học qua Google Meet" loading="lazy"><div class="tg"><span class="o">Khai giảng 04/01/2027</span><span>Lớp nhóm · Meet</span></div><div class="ct2"><small>Học trực tiếp cùng Cô Lucy</small><b>Lớp nhóm L500 qua Google Meet</b></div></div>
+<div class="bd"><h3>Lớp nhóm L500 · Học trực tiếp cùng Cô Lucy</h3><p>Cô Lucy trực tiếp đứng lớp qua Google Meet. Lớp nhỏ 10–12 bạn, mỗi buổi 1 giờ 30 phút: luyện nói nhiều, được Cô sửa phát âm và cách diễn đạt ngay trong buổi.</p>
+<ul><li>Khai giảng 04/01/2027 · sĩ số 10–12 học viên</li><li>Mỗi buổi 1h30 qua Google Meet, Cô Lucy dạy trực tiếp</li><li>Ưu đãi đăng ký sớm T12/2026: <b>2.490.000đ</b> (giá gốc <s>6.990.000đ</s>)</li></ul>
+<div class="ft"><div><small>Học phí</small><b>2.490K trong T12/2026<br>2.890K trong T1/2027</b></div><a class="btn btn-p" href="https://dangkyhoc.lucinaenglishclass.com/lop-nhom-co-lucy/">Xem chi tiết khóa này →</a></div></div>
 </article>
-<article class="cc rv" data-t="lucy gt">
-<div class="im"><img src="img/e4b-khoa.jpg" alt="Lộ trình E4B cùng Cô Lucy: Pre-A1, Chặng 0 đến Chặng 4 và Pre-A2, Pre-B1, Pre-B2" loading="lazy"><div class="tg"><span class="o">Bán chạy</span><span>Giao tiếp full kỹ năng</span></div></div>
+<article class="cc" data-t="lucy gt">
+<div class="im"><img src="img/e4b-khoa.jpg" alt="Lộ trình E4B cùng Cô Lucy: Pre-A1, Chặng 0 đến Chặng 4 và Pre-A2, Pre-B1, Pre-B2" loading="lazy"><div class="tg"><span class="o">Bán chạy</span><span>Online · video</span></div><div class="ct2"><small>Khóa online cùng Cô Lucy</small><b>E4B · Giao tiếp full kỹ năng A0 → B2</b></div></div>
 <div class="bd"><h3>E4B · Giao tiếp full kỹ năng cùng Cô Lucy</h3><p>Đời sống & công việc, A0 → B2: phát âm, nghe, nói, phản xạ, củng cố ngữ pháp và từ vựng. Học qua video Cô Lucy giảng chi tiết, có web thực hành chấm điểm.</p>
 <ul><li>Pre-A1 và 5 chặng: phát âm → nói được → nói tự nhiên → nói chuyên nghiệp → nói thuyết phục</li><li>Nhóm Zalo hỗ trợ trọn đời, chỉnh phát âm & chữa bài nói</li><li>Từ Chặng 2: tặng tài liệu tiếng Anh chuyên ngành theo nghề</li></ul>
-<div class="ft"><div><small>Hình thức</small><b>Online · 140 bài + 95 bài tặng + 15 test<br>Quyền truy cập trọn đời</b></div><a class="btn btn-p" href="https://e4b.lucinaenglishclass.com/">Chi tiết →</a></div></div>
+<div class="ft"><div><small>Hình thức</small><b>Online · 140 bài + 95 bài tặng + 15 test<br>Quyền truy cập trọn đời</b></div><a class="btn btn-p" href="https://e4b.lucinaenglishclass.com/">Xem chi tiết khóa này →</a></div></div>
+</article>
+<article class="cc" data-t="lucy pa">
+<div class="im"><img src="assets/3be114ed674a9fe47e7d76bb163517bb.jpg" alt="Khóa 21 Ngày Chinh Phục Phát Âm" loading="lazy" onerror="this.src='assets/lucy-avatar.jpg'"><div class="tg"><span class="o">Mới</span><span>Phát âm</span></div><div class="ct2"><small>Khóa online cùng Cô Lucy</small><b>21 Ngày Chinh Phục Phát Âm</b></div></div>
+<div class="bd"><h3>21 Ngày Chinh Phục Phát Âm cùng Cô Lucy</h3><p>Nói Chuẩn · Nói Hay · Nói Nhanh. Mỗi ngày 1 video ngắn: IPA, trọng âm, nối âm, ngắt nghỉ và ngữ điệu.</p>
+<ul><li>Video khẩu hình 44 âm và web luyện tai chấm điểm</li><li>Cô Lucy chấm chữa, chỉnh âm qua Zalo suốt khóa</li><li>Tặng 1 buổi Zoom chỉnh sửa, chữa bài cùng Cô Lucy</li></ul>
+<div class="ft"><div><small>Hình thức</small><b>Online · 21 bài<br>Quyền truy cập trọn đời</b></div><a class="btn btn-p" href="https://dangkyhoc.lucinaenglishclass.com/phat-am-21/">Xem chi tiết khóa này →</a></div></div>
+</article>
+<article class="cc" data-t="gv">
+<div class="im"><img src="assets/afb6a410ccba2312b66e45dac5787cc2.jpg" alt="Học viên lớp Giao tiếp LEC" loading="lazy"><div class="tg"><span class="o">Lớp 1-1 cùng giáo viên LEC</span><span>Đời sống & Công việc</span></div><div class="ct2"><small>Học cùng giáo viên LEC</small><b>Giao tiếp full kỹ năng · Lớp 1-1</b></div></div>
+<div class="bd"><h3>Giao Tiếp Full Kỹ Năng · Đời Sống & Công Việc</h3><p>Học riêng 1-1 cùng giáo viên LEC theo lịch cố định, kèm sát từng lỗi và đi theo mục tiêu của bạn. Chọn nhánh phù hợp mục tiêu.</p>
+<ul><li><b>Đời sống</b> (Level 0 → 4): du lịch, định cư, kết bạn, tình huống hằng ngày</li><li><b>Công việc</b> (Level 1 → 4): phỏng vấn, họp, thuyết trình, đi công tác</li><li>Mỗi level 3 tháng · 24 buổi · 1 giờ hoặc 1,5 giờ/buổi · 13 khung giờ 5:00–22:00</li><li>Từ Level 2: tặng tài liệu giao tiếp chuyên ngành theo nghề</li></ul>
+<div class="ft"><div><small>Hình thức</small><b>Lớp 1-1 · 1h hoặc 1h30/buổi<br>Lịch cố định, khai giảng ngay</b></div><a class="btn btn-p" href="https://dangkyhoc.lucinaenglishclass.com/">Xem chi tiết khóa này →</a></div></div>
 </article>
 </div>
-<h3 class="gh" data-g="gv">Khóa học cùng Giáo viên LEC</h3>
-<div class="cg" data-g="gv">
-<article class="cc rv" data-t="gv">
-<div class="im"><img src="assets/afb6a410ccba2312b66e45dac5787cc2.jpg" alt="Học viên lớp Giao tiếp LEC" loading="lazy"><div class="tg"><span class="o">Lớp cùng giáo viên LEC</span><span>Đời sống & Công việc</span></div></div>
-<div class="bd"><h3>Giao Tiếp Full Kỹ Năng · Đời Sống & Công Việc</h3><p>Học trực tiếp cùng giáo viên LEC qua Zoom theo lịch cố định, lớp nhỏ, kèm sát từng bạn. Chọn nhánh phù hợp mục tiêu của bạn.</p>
-<ul><li><b>Đời sống</b> (Level 0 → 4): du lịch, định cư, kết bạn, tình huống hằng ngày</li><li><b>Công việc</b> (Level 1 → 4): phỏng vấn, họp, thuyết trình, đi công tác</li><li>Mỗi level 3 tháng · 24 buổi · lớp 1-6 hoặc 1-1 · 13 khung giờ 5:00–22:00</li><li>Từ Level 2: tặng tài liệu giao tiếp chuyên ngành theo nghề</li></ul>
-<div class="ft"><div><small>Hình thức</small><b>Online qua Zoom · lịch cố định</b></div><a class="btn btn-p" href="https://dangkyhoc.lucinaenglishclass.com/">Chi tiết →</a></div></div>
-</article>
+<div class="cnav"><button class="cn prv" type="button" aria-label="Khóa trước">‹</button><div class="dots" id="dots"></div><button class="cn nxt" type="button" aria-label="Khóa tiếp theo">›</button></div>
 </div>
-</div></section>
+</div></div></section>
 
 <section class="sec soft" id="lo-trinh"><div class="wrap">
 <div class="sh" style="justify-content:center;text-align:center"><div><p class="eb">Lộ trình học</p><h2>Từ mất gốc đến <span class="hl">nói chuyên nghiệp</span></h2><p class="lead" style="margin-inline:auto">Mỗi chặng có mục tiêu đầu ra rõ ràng. Bạn bắt đầu đúng chỗ của mình sau bài test miễn phí.</p></div></div>
@@ -427,7 +448,10 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px
 <div class="sh" style="justify-content:center;text-align:center"><div><p class="eb">Hỏi & đáp</p><h2>Câu hỏi <span class="hl">thường gặp</span></h2></div></div>
 <div class="fq">
 <details><summary>Tôi mất gốc, có học được không?</summary><p>Được. Bạn bắt đầu từ phần nền tảng (phát âm, Pre-A1 hoặc Level 0). Hãy làm bài test miễn phí để biết điểm xuất phát phù hợp.</p></details>
-<details><summary>E4B và lớp Giao tiếp LEC khác nhau thế nào?</summary><p>E4B là khóa online qua video Cô Lucy giảng, học bất cứ lúc nào, có web thực hành và nhóm Zalo hỗ trợ. Lớp Giao tiếp LEC học trực tiếp cùng giáo viên qua Zoom theo lịch cố định, lớp nhỏ 1-6 hoặc 1-1.</p></details>
+<details><summary>Tôi nên chọn học cùng Cô Lucy hay giáo viên LEC?</summary><p><b>Chọn Cô Lucy</b> nếu bạn muốn học từ chính người xây dựng phương pháp ALAS và lộ trình của LEC: hơn 10 năm dạy tiếng Anh, 5+ năm làm việc cho các công ty toàn cầu, đã đồng hành cùng hơn 3.000 học viên. Lớp nhóm L500 qua Meet hợp với bạn thích học có thầy cô trực tiếp, có bạn cùng lớp để luyện nói và chi phí tiết kiệm. E4B và 21 Ngày Phát Âm hợp với bạn bận rộn, muốn tự học theo video lúc nào cũng được.<br><b>Chọn giáo viên LEC lớp 1-1</b> nếu bạn cần lịch học riêng (13 khung giờ 5:00–22:00), muốn cả buổi chỉ tập trung vào mình, sửa từng lỗi nhỏ, hoặc có mục tiêu gấp như phỏng vấn, đi công tác. Chưa chắc? Làm bài test 6 phút hoặc nhắn Zalo LEC để được tư vấn.</p></details>
+<details><summary>Lớp nhóm L500 cùng Cô Lucy có gì đặc biệt?</summary><p>Cô Lucy trực tiếp đứng lớp qua Google Meet, không phải trợ giảng. Lớp chỉ 10–12 bạn nên ai cũng được nói và được Cô sửa phát âm, cách diễn đạt ngay trong buổi. Mỗi buổi 1 giờ 30 phút theo phương pháp ALAS: nghe hiểu → bắt chước → tái tạo → cá nhân hóa, để bạn nói được câu của chính mình chứ không chỉ học thuộc mẫu.</p></details>
+<details><summary>Học phí lớp nhóm L500 bao nhiêu?</summary><p>Giá gốc 6.990.000đ. Đăng ký sớm trong tháng 12/2026 chỉ còn <b>2.490.000đ</b>; đăng ký trong tháng 1/2027 là 2.890.000đ. Lớp khai giảng 04/01/2027, sĩ số giới hạn 10–12 bạn nên LEC giữ chỗ theo thứ tự đăng ký.</p></details>
+<details><summary>E4B và lớp Giao tiếp LEC khác nhau thế nào?</summary><p>E4B là khóa online qua video Cô Lucy giảng, học bất cứ lúc nào, có web thực hành và nhóm Zalo hỗ trợ. Lớp Giao tiếp LEC học trực tiếp cùng giáo viên qua Zoom theo lịch cố định, lớp 1-1, 1 giờ hoặc 1,5 giờ/buổi.</p></details>
 <details><summary>Lịch học lớp Giao tiếp như thế nào?</summary><p>Mỗi tuần 2 buổi theo cặp ngày (Thứ 2 & 5, Thứ 3 & 6, Thứ 4 & 7), có 13 khung giờ từ 5:00 đến 22:00 để bạn chọn.</p></details>
 <details><summary>Bao lâu thì tôi giao tiếp được?</summary><p>Mỗi level kéo dài khoảng 3 tháng với mục tiêu đầu ra rõ ràng. Nếu học đều theo lộ trình, bạn sẽ thấy mình phản xạ tốt hơn rõ rệt sau level đầu tiên.</p></details>
 <details><summary>Tôi bận, nghỉ buổi thì sao?</summary><p>Lớp Giao tiếp có chính sách bảo lưu và bài tập bù trên web thực hành. Với E4B, bạn học trọn đời, tạm dừng lúc bận và học tiếp đúng chỗ đang dừng.</p></details>
@@ -480,14 +504,23 @@ var mb=document.getElementById('mb'),nav=document.getElementById('nav');
 mb.onclick=function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
 nav.querySelectorAll('.dt').forEach(function(t){t.onclick=function(){var d=t.parentNode,o=!d.classList.contains('show');nav.querySelectorAll('.dd').forEach(function(x){x.classList.remove('show');x.firstElementChild.setAttribute('aria-expanded','false')});d.classList.toggle('show',o);t.setAttribute('aria-expanded',o)}});
 nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false');nav.querySelectorAll('.dd').forEach(function(x){x.classList.remove('show')});if(document.activeElement)document.activeElement.blur()})});
-// course filter
-var f1=document.getElementById('flt1'),f2=document.getElementById('flt2');
-function show(g,sub){document.querySelectorAll('[data-g]').forEach(function(x){x.hidden=!(g==='all'||x.dataset.g===g)});
- document.querySelectorAll('.cc').forEach(function(c){c.hidden=!!sub&&c.dataset.t.split(' ').indexOf(sub)<0});
- f2.hidden=g!=='lucy';f2.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===sub)})}
+// course filter + carousel
+var f1=document.getElementById('flt1'),f2=document.getElementById('flt2'),trk=document.getElementById('trk'),dots=document.getElementById('dots'),cards=[].slice.call(trk.querySelectorAll('.cc')),ci=0,ct;
+function vis(){return cards.filter(function(c){return !c.hidden})}
+function mkdots(){dots.innerHTML='';vis().forEach(function(c,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Khóa '+(k+1));b.onclick=function(){go(k)};dots.appendChild(b)})}
+function mark(){[].forEach.call(dots.children,function(b,k){b.classList.toggle('on',k===ci)})}
+function go(k,auto){var v=vis();if(!v.length)return;ci=(k+v.length)%v.length;trk.scrollTo({left:v[ci].offsetLeft-trk.offsetLeft-4,behavior:'smooth'});mark();if(!auto)play()}
+function play(){clearInterval(ct);if(vis().length>1)ct=setInterval(function(){if(!document.hidden)go(ci+1,true)},4500)}
+trk.addEventListener('scroll',function(){var v=vis(),x=trk.scrollLeft,b=0,d=1e9;v.forEach(function(c,k){var dd=Math.abs(c.offsetLeft-trk.offsetLeft-4-x);if(dd<d){d=dd;b=k}});if(b!==ci){ci=b;mark()}},{passive:true});
+['mouseenter','touchstart','focusin'].forEach(function(e){trk.addEventListener(e,function(){clearInterval(ct)},{passive:true})});
+['mouseleave','touchend','focusout'].forEach(function(e){trk.addEventListener(e,play,{passive:true})});
+document.querySelector('#car .prv').onclick=function(){go(ci-1)};document.querySelector('#car .nxt').onclick=function(){go(ci+1)};
+function show(g,sub){cards.forEach(function(c){var t=c.dataset.t.split(' ');c.hidden=!(g==='all'||t.indexOf(g)>=0)||(!!sub&&t.indexOf(sub)<0)});
+ f2.hidden=g!=='lucy';f2.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.f===sub)});trk.scrollLeft=0;ci=0;mkdots();mark();play()}
 f1.querySelectorAll('button').forEach(function(b){b.onclick=function(){f1.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});show(b.dataset.f,'')}});
 f2.querySelectorAll('button').forEach(function(b){b.onclick=function(){show('lucy',b.classList.contains('on')?'':b.dataset.f)}});
 document.querySelectorAll('[data-flt]').forEach(function(a){a.addEventListener('click',function(){var b=f1.querySelector('[data-f="'+a.dataset.flt+'"]');if(b)b.click()})});
+show('all','');
 // videos
 var V=[['2994a7934f7e6e8064733630f3895cb7','0ceec9ac1593f673c94b58ce704e13c6'],['565a72ec233d18e697d703893e9dcdfa','a1c7dd22f63cb3e21f5099fa01846664'],['fa98828097bc280dedd5d8d93498e1ab','20fcdca8907e48086dfae36100a89358'],['f957651f82f50a91ce55ab615ef00d24','df8c74f86b926ef83c963455ae8ba743'],['9ce419f176652f5b2b0827cb511859b1','bfeee97d755df245ac6280665ddc56dd'],['0c0f4751a7c36bfa212519ff4a891df0','c368c27984e898f46d4c28cfd05dcf7b'],['240761324f10c57f3606d27eb0dad1d5','7c103a7bd25ca1dc0f4fd103467ac0b2'],['fd69a1aafd790a0b6f56971817d5ef4f','8eb7069f90e44ffe4262d478a8df8cc5']];
 document.getElementById('vids').innerHTML=V.map(function(v){return '<figure><video src="'+A+v[0]+'.mp4" poster="'+A+v[1]+'.jpg" controls playsinline preload="none"></video><figcaption>Hành trình học cùng LEC</figcaption></figure>'}).join('');
