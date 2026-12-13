@@ -2,13 +2,14 @@
    Thêm / sửa tài liệu trong mảng LEC_DOCS bên dưới.
    post: link bài viết Facebook để khách bình luận nhận tài liệu (bỏ trống = fanpage Lucina English Class).
    book:'ma-sach' = đọc dạng sách lật trên web (ảnh trong tai-lieu/sach/ma-sach, tạo bằng tai-lieu/tools/pdf2book.py), không cho tải về.
+   id: mã tài liệu để gửi link riêng: lucinaenglishclass.com/tai-lieu/<id>/ (thư mục chuyển hướng, tạo bằng tools/mklink.py) hoặc /tai-lieu/?doc=<id>.
    lock:true = tạm khóa (hiện mờ + ổ khóa, không bấm được). Xóa lock:true khi đã đẩy tài liệu vào. */
 var LEC_DOCS=[
- {cat:'Phát âm',icon:'👄',title:'Bảng 44 âm IPA tiếng Anh cho người mất gốc',desc:'12 nguyên âm đơn, 8 nguyên âm đôi, 24 phụ âm. Mỗi âm có ảnh khẩu hình, cách phát âm, từ ví dụ và lỗi người Việt hay gặp.',type:'Sách lật · 13 trang',book:'bang-44-am-ipa'},
- {cat:'Phát âm',icon:'🔤',title:'Bộ luyện 44 âm IPA có video khẩu hình',desc:'Nguyên âm, phụ âm theo cặp, nghe và chọn từ đúng. Có video khẩu hình từng âm.',type:'Web luyện tập',url:'https://e4b.lucinaenglishclass.com/thuc-hanh/chang-0/',lock:true},
- {cat:'Mất gốc',icon:'🌱',title:'Pre-A1: 49 bài xây lại nền tảng',desc:'Bảng chữ cái, số đếm, đại từ, mẫu câu cơ bản. Mỗi bài có audio và bài luyện.',type:'Web luyện tập',url:'https://e4b.lucinaenglishclass.com/thuc-hanh/a0/',lock:true},
- {cat:'Giao tiếp',icon:'👋',title:'Nice to Meet You: chào hỏi & giới thiệu tên',desc:'Bài thực hành E4B Chặng 1 · Lesson 1: từ, cụm từ, câu, luyện nghe, kiểm tra và trò chơi.',type:'Web luyện tập',url:'https://thuchanh.lucinaenglishclass.com/c1/bai-01/',lock:true},
- {cat:'Lộ trình',icon:'🗺️',title:'Hành trình học E4B trong 80 giây',desc:'Xem cách học trên E4B: lớp học, bài học, Cô Lucy dạy từng câu, web thực hành.',type:'Video + trang',url:'https://e4b.lucinaenglishclass.com/cach-hoc/',lock:true}
+ {cat:'Phát âm',icon:'👄',id:'bang-44-am-ipa',title:'Bảng 44 âm IPA tiếng Anh cho người mất gốc',desc:'12 nguyên âm đơn, 8 nguyên âm đôi, 24 phụ âm. Mỗi âm có ảnh khẩu hình, cách phát âm, từ ví dụ và lỗi người Việt hay gặp.',type:'Sách lật · 13 trang',book:'bang-44-am-ipa'},
+ {cat:'Phát âm',icon:'🔤',id:'luyen-44-am-ipa',title:'Bộ luyện 44 âm IPA có video khẩu hình',desc:'Nguyên âm, phụ âm theo cặp, nghe và chọn từ đúng. Có video khẩu hình từng âm.',type:'Web luyện tập',url:'https://e4b.lucinaenglishclass.com/thuc-hanh/chang-0/',lock:true},
+ {cat:'Mất gốc',icon:'🌱',id:'pre-a1-49-bai',title:'Pre-A1: 49 bài xây lại nền tảng',desc:'Bảng chữ cái, số đếm, đại từ, mẫu câu cơ bản. Mỗi bài có audio và bài luyện.',type:'Web luyện tập',url:'https://e4b.lucinaenglishclass.com/thuc-hanh/a0/',lock:true},
+ {cat:'Giao tiếp',icon:'👋',id:'nice-to-meet-you',title:'Nice to Meet You: chào hỏi & giới thiệu tên',desc:'Bài thực hành E4B Chặng 1 · Lesson 1: từ, cụm từ, câu, luyện nghe, kiểm tra và trò chơi.',type:'Web luyện tập',url:'https://thuchanh.lucinaenglishclass.com/c1/bai-01/',lock:true},
+ {cat:'Lộ trình',icon:'🗺️',id:'hanh-trinh-e4b',title:'Hành trình học E4B trong 80 giây',desc:'Xem cách học trên E4B: lớp học, bài học, Cô Lucy dạy từng câu, web thực hành.',type:'Video + trang',url:'https://e4b.lucinaenglishclass.com/cach-hoc/',lock:true}
 ];
 (function(){
 var FANPAGE='https://www.facebook.com/lucinaenglishclass';
@@ -70,7 +71,7 @@ gf.addEventListener('submit',function(e){e.preventDefault();var d=Object.fromEnt
  var bad=!d.name.trim()?'Bạn nhập họ tên nhé.':!/^(\+?84|0)[0-9 .]{8,12}$/.test(d.phone.trim())?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!d.goal?'Bạn chọn mục đích học nhé.':'';
  if(bad){er.textContent=bad;er.style.display='block';er.scrollIntoView({block:'nearest',behavior:'smooth'});return}
  var w=cur.book?null:window.open('about:blank','_blank');var b=gf.querySelector('button[type=submit]');b.disabled=true;b.textContent='Đang mở tài liệu…';
- post({action:'leads',id:uid(),vid:vid,mode:'tai-lieu',name:d.name.trim(),phone:d.phone.trim(),course:'[Trang chính] Tài liệu: '+cur.title+' · Mục tiêu: '+d.goal,visit:visit}).catch(function(){})
+ post({action:'leads',id:uid(),vid:vid,mode:'tai-lieu',name:d.name.trim(),phone:d.phone.trim(),course:'[Trang chính] Tài liệu: '+cur.title+(DL&&DL===cur.id?' (link riêng)':'')+' · Mục tiêu: '+d.goal,visit:visit}).catch(function(){})
  .finally(function(){ls(key(cur),'1');ls('lec_tl_me',JSON.stringify({name:d.name,phone:d.phone,goal:d.goal}));close();b.disabled=false;b.textContent='📖 Xem tài liệu ngay';if(cur.book)openBook(cur);else go(cur,w)})});
 
 /* ===== Sách lật: chỉ hiển thị ảnh từng trang (không có file PDF, không nút tải) ===== */
@@ -121,5 +122,9 @@ window.lecRenderDocs=function(el,limit){var list=LEC_DOCS.slice(0,limit||LEC_DOC
  var LK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
  el.innerHTML=list.map(function(d,i){return '<button class="tlc'+(d.lock?' lk':'')+'" data-i="'+i+'" data-c="'+d.cat+'"'+(d.lock?' aria-disabled="true"':'')+'>'+(d.lock?'<span class="lkb">'+LK+'Tạm khóa</span>':'')+'<div class="cv"><i>'+d.cat+'</i><em>'+d.icon+'</em><b>'+d.title+'</b></div><div class="bd"><p>'+d.desc+'</p><div class="ft"><span>'+d.type+'</span><b>'+(d.lock?'Sắp mở':d.book?'📖 Đọc ngay →':'Xem miễn phí →')+'</b></div></div></button>'}).join('');
  el.addEventListener('click',function(e){var c=e.target.closest('.tlc');if(c&&!c.classList.contains('lk'))window.lecOpenDoc(LEC_DOCS[+c.dataset.i])})};
+/* Link riêng từng tài liệu: ?doc=<id> → mở thẳng form nhận tài liệu đó */
+var DL=q.get('doc')||'';
+if(DL){var runDL=function(){var d=LEC_DOCS.filter(function(x){return x.id===DL&&!x.lock})[0];if(!d)return;var g=document.getElementById('tl-grid')||document.querySelector('.tl-grid');if(g&&g.scrollIntoView)g.scrollIntoView({block:'start'});setTimeout(function(){window.lecOpenDoc(d)},250)};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',runDL);else setTimeout(runDL,0)}
 window.lecTrackVisit=function(medium,campaign){try{post(Object.assign({action:'visits',id:uid(),vid:vid},visit,{medium:medium,campaign:campaign||''})).catch(function(){})}catch(e){}};
 })();
