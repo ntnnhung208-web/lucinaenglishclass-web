@@ -217,7 +217,7 @@ h3{font-size:21px;font-weight:800}
 .trk .cc .ft .btn{min-height:52px;padding:0 24px;font-size:16px}
 .cnav{display:flex;align-items:center;justify-content:center;gap:18px}.cn{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--p);font-size:30px;line-height:1;cursor:pointer;box-shadow:0 10px 26px rgba(59,2,96,.22)}
 .dots{display:flex;justify-content:center;gap:8px}.dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:#D9CDEB;cursor:pointer;transition:all .3s}.dots button.on{width:28px;background:var(--o)}
-#flt1 em.nw{font-style:normal;background:var(--o);color:#2A1300;border-radius:999px;padding:2px 8px;font-size:12px;margin-left:4px}
+#flt1 em.nw,#flt2 em.nw{font-style:normal;background:var(--o);color:#2A1300;border-radius:999px;padding:2px 8px;font-size:12px;margin-left:4px}
 @media(max-width:640px){.trk .cc{flex-basis:88%}}
 /* faq */
 .fq{max-width:860px;margin:0 auto;display:grid;gap:12px}
@@ -347,8 +347,8 @@ footer ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px
 
 <section class="sec" id="khoa-hoc"><div class="wrap">
 <div class="sh"><div><p class="eb">Khóa học</p><h2>Chọn khóa <span class="hl">phù hợp với bạn</span></h2><p class="lead">Học cùng Cô Lucy (Lớp Học Qua Meet hoặc online theo video), hoặc học 1-1 cùng giáo viên LEC theo lịch cố định.</p></div></div>
-<div class="flt" id="flt1" aria-label="Lọc khóa học"><button class="on" data-f="all">Tất cả</button><button data-f="lucy">Khóa học cùng Cô Lucy ▾</button><button data-f="nhom">Lớp Học Qua Meet <em class="nw">Mới</em></button><button data-f="gv">Khóa học cùng Giáo viên LEC</button></div>
-<div class="flt sub" id="flt2" hidden><button data-f="pa">Phát âm</button><button data-f="gt">Giao tiếp full kỹ năng (Đời sống & Công việc)</button><button data-f="nhom">Lớp Học Qua Meet</button></div>
+<div class="flt" id="flt1" aria-label="Lọc khóa học"><button class="on" data-f="all">Tất cả</button><button data-f="lucy">Khóa học cùng Cô Lucy ▾</button><button data-f="gv">Khóa học cùng Giáo viên LEC</button></div>
+<div class="flt sub" id="flt2" hidden><button data-f="pa">Phát âm</button><button data-f="gt">Giao tiếp full kỹ năng (Đời sống & Công việc)</button><button data-f="nhom">Lớp Học Qua Meet <em class="nw">Mới</em></button></div>
 <div class="car" id="car" aria-roledescription="carousel" aria-label="Danh sách khóa học">
 <div class="trk" id="trk">
 <article class="cc" data-t="lucy gt">
