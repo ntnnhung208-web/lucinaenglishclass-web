@@ -71,6 +71,11 @@ main::after{width:34vh;height:34vh;left:-13vh;right:auto;top:auto;bottom:-14vh}
 .pc .ok{position:absolute;top:12px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--okb);color:var(--ok);display:none;place-items:center;font-weight:900;font-size:15px}
 .pc.heard .ok{display:grid}
 
+/* mẫu câu */
+.patb{border-radius:26px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 70%);color:#fff;padding:calc(2.2*var(--u)) calc(3*var(--u));box-shadow:0 14px 34px color-mix(in srgb,var(--c) 30%,transparent)}
+.patb .en{color:#fff;font-size:max(24px,calc(3.8*var(--u)))}.patb .en mark{color:#FFC58F}.patb .vi{color:rgba(255,255,255,.85);margin-top:6px}
+.exl{display:grid;gap:calc(1.4*var(--u))}
+.wc.ex{padding:calc(1.3*var(--u)) calc(2*var(--u))}.wc.ex .en{font-size:max(21px,calc(2.8*var(--u)))}
 /* quiz */
 .qz{display:flex;flex-direction:column;gap:calc(1.6*var(--u));align-items:center;text-align:center}
 .qz .qn{font-weight:800;color:var(--c);font-size:max(14px,calc(1.3*var(--u)))}

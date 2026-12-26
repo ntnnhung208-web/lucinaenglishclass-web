@@ -7,6 +7,7 @@ var E4B='https://e4b.lucinaenglishclass.com/?utm_source=tu-vung&utm_medium=web&u
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 var hlb=function(s){return esc(s).replace(/\{([^}]*)\}/g,'<mark>$1</mark>')};
+var hls=function(s){return String(s).split(/(\{[^}]*\})/).map(function(p){if(p[0]==='{')return esc(p.slice(1,-1));return /[A-Za-z0-9]/.test(p)?p.replace(/^(\s*)(.*?)([\s.,?!]*)$/,function(m,a,b,c){return esc(a)+'<mark>'+esc(b)+'</mark>'+esc(c)}):esc(p)}).join('')};
 var plain=function(s){return String(s).replace(/[{}]/g,'')};
 var shuf=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a};
 var SPK='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 010 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
@@ -64,16 +65,16 @@ if(window.HUB){
   var H=window.HUB,cur=(location.hash||'').slice(1);
   if(!H.levels.some(function(l){return l.k===cur}))cur=H.levels[0].k;
   var tot=0,dn=0,ws=0;H.levels.forEach(function(l){l.lessons.forEach(function(x){tot++;ws+=x.w;if(S.done[l.k+'-'+x.i])dn++})});
-  $('#kPts').textContent=S.pts||0;$('#kStr').textContent=streak();$('#kDone').textContent=dn+'/'+tot;$('#kWords').textContent=ws;
+  $('#kPts').textContent=S.pts||0;$('#kStr').textContent=streak();$('#kDone').textContent=dn;$('#kWords').textContent=ws;
   var draw=function(){
     $('#tabs').innerHTML=H.levels.map(function(l){var d=l.lessons.filter(function(x){return S.done[l.k+'-'+x.i]}).length;
-      return '<button class="tab'+(l.k===cur?' on':'')+'" data-k="'+l.k+'" style="--tc:'+l.c+'"><b>'+esc(l.name)+'</b><small>'+esc(l.sub)+' · '+d+'/'+l.lessons.length+' bài</small></button>'}).join('');
+      return '<button class="tab'+(l.k===cur?' on':'')+'" data-k="'+l.k+'" style="--tc:'+l.c+'"><b>'+esc(l.name)+'</b><small>'+esc(l.sub)+'</small></button>'}).join('');
     var L=H.levels.filter(function(l){return l.k===cur})[0];
     $('#lgrid').innerHTML=L.lessons.map(function(x){var st=status(L.k,x.i,H.free),dd=S.done[L.k+'-'+x.i];
       var right=dd?'<span class="stars-s">'+'★'.repeat(dd.s)+'</span> '+dd.p+'%':st==='open'?'Học ngay →':st==='lead'?'🔑 Mở khóa miễn phí':'🔒 Học xong bài '+(x.i-1);
       return '<a class="lc'+(st==='prev'?' lk':'')+(st==='lead'?' lead':'')+'" style="--tc:'+L.c+'" href="'+(st==='prev'?'#'+L.k:L.k+'/'+x.slug+'/')+'" data-st="'+st+'" data-i="'+x.i+'">'+
         (x.i<=H.free?'<span class="free">Miễn phí</span>':'')+'<span class="n">Bài '+x.i+'</span><span class="en">'+esc(x.en)+'</span><span class="vi">'+esc(x.vi)+'</span>'+
-        '<span class="ft"><span>'+x.w+' từ · '+x.w+' câu</span><span class="st">'+right+'</span></span></a>'}).join('')||'<p>Đang cập nhật.</p>';
+        '<span class="ft"><span>'+x.w+' từ · '+x.s+' câu mẫu</span><span class="st">'+right+'</span></span></a>'}).join('')||'<p>Đang cập nhật.</p>';
   };
   draw();
   $('#tabs').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;cur=b.dataset.k;history.replaceState(null,'','#'+cur);draw()};
@@ -99,6 +100,7 @@ SC.push({t:'cover'});
 for(i=0;i<W.length;i+=4)SC.push({t:'words',items:W.slice(i,i+4),k:Math.ceil(W.length/4),j:i/4+1});
 SC.push({t:'pick'});
 for(i=0;i<LD.length;i+=4)SC.push({t:'phr',items:LD.slice(i,i+4),k:Math.ceil(LD.length/4),j:i/4+1});
+(T.ST||[]).forEach(function(x,k){SC.push({t:'pat',st:x,j:k+1,k:T.ST.length})});
 SC.push({t:'self'});SC.push({t:'listen'});SC.push({t:'fillq'});SC.push({t:'res'});
 var N=SC.length,si=0,R={},wrong={},QN=Math.min(6,W.length);
 $('#bar').innerHTML=SC.map(function(){return '<i></i>'}).join('');
@@ -116,8 +118,8 @@ function render(){
   bar();
   if(s.t==='cover'){
     var imgs=W.filter(function(w){return w.img}).slice(0,6);
-    scr.innerHTML='<div class="cover"><div><span class="eb">'+esc(T.lvname)+' · Bài '+T.i+'/'+T.total+'</span><div class="big">'+esc(T.en)+'</div><div class="vi">'+esc(T.vi)+'</div>'+
-      '<div class="stats"><span class="chip">📚 '+W.length+' từ vựng</span><span class="chip">💬 '+LD.length+' câu</span><span class="chip o">⏱ ~10 phút</span></div>'+
+    scr.innerHTML='<div class="cover"><div><span class="eb">'+esc(T.lvname)+' · Bài '+T.i+'</span><div class="big">'+esc(T.en)+'</div><div class="vi">'+esc(T.vi)+'</div>'+
+      '<div class="stats"><span class="chip">📚 '+W.length+' từ vựng</span><span class="chip">🧩 '+(T.ST||[]).length+' mẫu câu</span><span class="chip">💬 '+LD.length+' câu</span><span class="chip o">⏱ ~10 phút</span></div>'+
       '<ul class="goals">'+(T.goals||[]).map(function(g){return '<li>'+esc(g)+'</li>'}).join('')+'<li>Có chấm điểm sau mỗi màn, tích điểm chăm chỉ</li></ul>'+
       '<button class="bigbtn p" id="go">▶ Bắt đầu học</button><p class="e4bnote">Từ vựng và câu trong bài này nằm trong <b>khóa E4B · '+esc(T.stage)+' · Lesson '+T.n+'</b> cùng Cô Lucy.</p></div>'+
       (imgs.length>=3?'<div class="collage">'+imgs.map(function(w){return '<img src="'+w.img+'" alt="'+esc(w.en)+'" loading="lazy">'}).join('')+'</div>':'<div></div>')+'</div>';
@@ -145,6 +147,16 @@ function render(){
       [['.ph',x.ap],['.se',x.as_]].forEach(function(p,j){var b=c.querySelector(p[0]);if(S.heard[p[1]])got[k+'-'+j]=1;
         b.onclick=function(){$$('.row',scr).forEach(function(r){r.classList.remove('cur')});b.classList.add('cur');got[k+'-'+j]=1;heardNew(p[1]);mk2();if(got[k+'-0']&&got[k+'-1'])c.classList.add('heard');play(p[1]).then(function(){b.classList.remove('cur')})}});
       if(got[k+'-0']&&got[k+'-1'])c.classList.add('heard')});mk2();
+  }
+  else if(s.t==='pat'){var X=s.st;
+    var pat=esc(X.pat).split(' + ').map(function(seg,z){if(!z)return seg;var m=seg.match(/^(.*?)([.?!]*)$/);return (/\/|[^\x00-\x7F]|^[A-Z]$|^N\b|^V/.test(m[1])?'<mark>'+m[1]+'</mark>':m[1])+m[2]}).join(' + ');
+    scr.innerHTML=head('Mẫu câu '+s.j+'/'+s.k,esc(X.name),'Giữ nguyên khung câu, thay từ của bạn vào phần màu cam.',1)+
+      '<div class="fill"><div class="patb"><div class="en">'+pat+'</div><div class="vi">'+esc(X.vn)+'</div></div><div class="exl">'+X.ex.map(function(e,k){return '<button class="wc ex" data-k="'+k+'"><span class="tx"><div class="en">'+hls(e.en)+'</div><div class="vi">'+esc(e.vi)+'</div></span><span class="spk">'+SPK+'</span><span class="ok">✓</span></button>'}).join('')+'</div></div>';
+    var alts=[];X.pat.split(' + ').slice(1).forEach(function(seg){if(seg.indexOf('/')>=0)seg.replace(/[.?!]+$/,'').split('/').forEach(function(w){w=w.trim();if(/^[a-z][a-z' ]+$/i.test(w)&&w.length>2)alts.push(w)})});
+    $$('.ex .en',scr).forEach(function(el){var h=el.innerHTML;alts.forEach(function(w){h=h.replace(new RegExp('(^|[^\\w>])('+w+')(?![\\w<])','g'),'$1<mark>$2</mark>')});el.innerHTML=h});
+    var es=$$('.ex',scr),sn={};var mk3=function(){R[si]=Object.keys(sn).length/X.ex.length*100;setMeter(R[si])};
+    X.ex.forEach(function(e,k){if(S.heard[e.a]){sn[k]=1;es[k].classList.add('heard')}});mk3();
+    es.forEach(function(c,k){c.onclick=function(){es.forEach(function(x){x.classList.remove('cur')});c.classList.add('cur','heard');sn[k]=1;heardNew(X.ex[k].a);mk3();play(X.ex[k].a).then(function(){c.classList.remove('cur')})}});
   }
   else if(s.t==='pick'||s.t==='listen'||s.t==='fillq'){
     if(!s.qs){var src=s.t==='fillq'?LD:W,key=s.t==='fillq'?'pen':'en';s.qs=shuf(src).slice(0,QN).map(function(it){
@@ -190,7 +202,7 @@ function render(){
       '<div style="display:flex;flex-direction:column;gap:16px"><div><span class="eb">Hoàn thành bài '+T.i+'</span><h1 style="margin:4px 0 0;color:var(--pd);font-size:max(26px,calc(3*var(--u)))">'+(st===3?'Xuất sắc! 🎉':st===2?'Làm tốt lắm! 👏':'Cố lên, học lại sẽ nhớ hơn! 💪')+'</h1></div>'+
       '<div class="kpis"><div class="kpi"><b>⭐ '+S.pts+'</b><small>Điểm chăm chỉ'+(bonus?' (+'+bonus+' thưởng)':'')+'</small></div><div class="kpi"><b>🔥 '+streak()+'</b><small>Ngày học liên tiếp</small></div><div class="kpi"><b>'+W.length+'</b><small>Từ vừa học</small></div></div>'+
       (wr.length?'<div><span class="eb">Từ cần ôn thêm (bấm để nghe)</span><div class="rev">'+wr.map(function(w,z){return '<button data-z="'+z+'">'+esc(w)+'</button>'}).join('')+'</div></div>':'')+
-      '<div class="e4b"><b>📌 Toàn bộ từ vựng và câu trong bài này có trong khóa E4B</b><p>'+esc(T.stage)+' · Lesson '+T.n+' “'+esc(T.en)+'”: Cô Lucy dạy từng từ qua video, luyện nói phản xạ, lồng tiếng hội thoại và có web thực hành sau mỗi bài.</p><a href="'+E4B+'bai-'+LK+'" target="_blank" rel="noopener">Tìm hiểu khóa E4B →</a></div>'+
+      '<div class="e4b"><b>📌 Toàn bộ từ vựng, mẫu câu và câu trong bài này có trong khóa E4B</b><p>'+esc(T.stage)+' · Lesson '+T.n+' “'+esc(T.en)+'”: Cô Lucy dạy từng từ qua video, luyện nói phản xạ, lồng tiếng hội thoại và có web thực hành sau mỗi bài.</p><a href="'+E4B+'bai-'+LK+'" target="_blank" rel="noopener">Tìm hiểu khóa E4B →</a></div>'+
       '<div class="btns" style="justify-content:flex-start"><button class="bigbtn w" id="again">↻ Học lại bài này</button>'+(T.next?'<button class="bigbtn p" id="nb">Bài '+(T.i+1)+': '+esc(T.nextName)+' →</button>':'')+'</div></div></div>';
     $$('.rev button',scr).forEach(function(b){b.onclick=function(){var it=wrong[wr[+b.dataset.z]];play(it.a||it.ap)}});
     $('#again').onclick=function(){R={};wrong={};SC.forEach(function(x){delete x.qs});si=0;render()};
@@ -206,7 +218,7 @@ function stepDone(){var p=Math.round(R[si]||0),tok=si;
   document.body.appendChild(t);var close=function(){if(!t.parentNode)return;t.remove();if(tok===si)go(1)};t.onclick=close;setTimeout(close,1800)}
 function go(d){
   var s=SC[si];
-  if(d>0&&(s.t==='words'||s.t==='phr')){var p=Math.round(R[si]||0);si+=d;render();var t=document.createElement('div');t.className='toast';
+  if(d>0&&(s.t==='words'||s.t==='phr'||s.t==='pat')){var p=Math.round(R[si]||0);si+=d;render();var t=document.createElement('div');t.className='toast';
     t.innerHTML='<div class="bx"><div class="pc_">'+p+'%</div><div class="lb">'+(p>=100?'Đã nghe đủ cả màn!':'Đã nghe '+p+'% màn vừa học')+'</div><div class="pt">⭐ '+S.pts+' điểm chăm chỉ</div></div>';
     document.body.appendChild(t);t.onclick=function(){t.remove()};setTimeout(function(){t.remove()},1100);return}
   si=Math.max(0,Math.min(N-1,si+d));render()}
