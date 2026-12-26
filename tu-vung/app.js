@@ -121,7 +121,7 @@ function render(){
     scr.innerHTML='<div class="cover"><div><span class="eb">'+esc(T.lvname)+' · Bài '+T.i+'</span><div class="big">'+esc(T.en)+'</div><div class="vi">'+esc(T.vi)+'</div>'+
       '<div class="stats"><span class="chip">📚 '+W.length+' từ vựng</span><span class="chip">🧩 '+(T.ST||[]).length+' mẫu câu</span><span class="chip">💬 '+LD.length+' câu</span><span class="chip o">⏱ ~10 phút</span></div>'+
       '<ul class="goals">'+(T.goals||[]).map(function(g){return '<li>'+esc(g)+'</li>'}).join('')+'<li>Có chấm điểm sau mỗi màn, tích điểm chăm chỉ</li></ul>'+
-      '<button class="bigbtn p" id="go">▶ Bắt đầu học</button><p class="e4bnote">Từ vựng và câu trong bài này nằm trong <b>khóa E4B · '+esc(T.stage)+' · Lesson '+T.n+'</b> cùng Cô Lucy.</p></div>'+
+      '<button class="bigbtn p" id="go">▶ Bắt đầu học</button><p class="e4bnote">Từ vựng và câu trong bài này nằm trong <b>khóa E4B</b> cùng Cô Lucy.</p></div>'+
       (imgs.length>=3?'<div class="collage">'+imgs.map(function(w){return '<img src="'+w.img+'" alt="'+esc(w.en)+'" loading="lazy">'}).join('')+'</div>':'<div></div>')+'</div>';
     $('#go').onclick=function(){go(1)};
   }
@@ -202,7 +202,7 @@ function render(){
       '<div style="display:flex;flex-direction:column;gap:16px"><div><span class="eb">Hoàn thành bài '+T.i+'</span><h1 style="margin:4px 0 0;color:var(--pd);font-size:max(26px,calc(3*var(--u)))">'+(st===3?'Xuất sắc! 🎉':st===2?'Làm tốt lắm! 👏':'Cố lên, học lại sẽ nhớ hơn! 💪')+'</h1></div>'+
       '<div class="kpis"><div class="kpi"><b>⭐ '+S.pts+'</b><small>Điểm chăm chỉ'+(bonus?' (+'+bonus+' thưởng)':'')+'</small></div><div class="kpi"><b>🔥 '+streak()+'</b><small>Ngày học liên tiếp</small></div><div class="kpi"><b>'+W.length+'</b><small>Từ vừa học</small></div></div>'+
       (wr.length?'<div><span class="eb">Từ cần ôn thêm (bấm để nghe)</span><div class="rev">'+wr.map(function(w,z){return '<button data-z="'+z+'">'+esc(w)+'</button>'}).join('')+'</div></div>':'')+
-      '<div class="e4b"><b>📌 Toàn bộ từ vựng, mẫu câu và câu trong bài này có trong khóa E4B</b><p>'+esc(T.stage)+' · Lesson '+T.n+' “'+esc(T.en)+'”: Cô Lucy dạy từng từ qua video, luyện nói phản xạ, lồng tiếng hội thoại và có web thực hành sau mỗi bài.</p><a href="'+E4B+'bai-'+LK+'" target="_blank" rel="noopener">Tìm hiểu khóa E4B →</a></div>'+
+      '<div class="e4b"><b>📌 Toàn bộ từ vựng, mẫu câu và câu trong bài này có trong khóa E4B</b><p>Trong khóa E4B, Cô Lucy dạy từng từ qua video, luyện nói phản xạ, lồng tiếng hội thoại và có web thực hành sau mỗi bài.</p><a href="'+E4B+'bai-'+LK+'" target="_blank" rel="noopener">Tìm hiểu khóa E4B →</a></div>'+
       '<div class="btns" style="justify-content:flex-start"><button class="bigbtn w" id="again">↻ Học lại bài này</button>'+(T.next?'<button class="bigbtn p" id="nb">Bài '+(T.i+1)+': '+esc(T.nextName)+' →</button>':'')+'</div></div></div>';
     $$('.rev button',scr).forEach(function(b){b.onclick=function(){var it=wrong[wr[+b.dataset.z]];play(it.a||it.ap)}});
     $('#again').onclick=function(){R={};wrong={};SC.forEach(function(x){delete x.qs});si=0;render()};
