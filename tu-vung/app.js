@@ -71,7 +71,7 @@ if(window.HUB){
       return '<button class="tab'+(l.k===cur?' on':'')+'" data-k="'+l.k+'" style="--tc:'+l.c+'"><b>'+esc(l.name)+'</b><small>'+esc(l.sub)+'</small></button>'}).join('');
     var L=H.levels.filter(function(l){return l.k===cur})[0];
     $('#lgrid').innerHTML=L.lessons.map(function(x){var st=status(L.k,x.i,H.free),dd=S.done[L.k+'-'+x.i];
-      var right=dd?'<span class="stars-s">'+'★'.repeat(dd.s)+'</span> '+dd.p+'%':st==='open'?'Học ngay →':st==='lead'?'🔑 Mở khóa miễn phí':'🔒 Học xong bài '+(x.i-1);
+      var right=dd?'<span class="stars-s">'+'★'.repeat(dd.s)+'</span> '+dd.p+'%':st==='open'?'Học ngay →':st==='lead'?'🔑 Mở khóa miễn phí':'🔒 Học xong bài '+(x.i-1)+' sẽ mở khóa';
       return '<a class="lc'+(st==='prev'?' lk':'')+(st==='lead'?' lead':'')+'" style="--tc:'+L.c+'" href="'+(st==='prev'?'#'+L.k:L.k+'/'+x.slug+'/')+'" data-st="'+st+'" data-i="'+x.i+'">'+
         (x.i<=H.free?'<span class="free">Miễn phí</span>':'')+'<span class="n">Bài '+x.i+'</span><span class="en">'+esc(x.en)+'</span><span class="vi">'+esc(x.vi)+'</span>'+
         '<span class="ft"><span>'+x.w+' từ · '+x.s+' câu mẫu</span><span class="st">'+right+'</span></span></a>'}).join('')||'<p>Đang cập nhật.</p>';
@@ -79,7 +79,7 @@ if(window.HUB){
   draw();
   $('#tabs').onclick=function(e){var b=e.target.closest('.tab');if(!b)return;cur=b.dataset.k;history.replaceState(null,'','#'+cur);draw()};
   $('#lgrid').onclick=function(e){var a=e.target.closest('.lc');if(!a)return;
-    if(a.dataset.st==='prev'){e.preventDefault();a.querySelector('.st').textContent='🔒 Học xong bài '+(a.dataset.i-1)+' để mở bài này nhé';return}
+    if(a.dataset.st==='prev'){e.preventDefault();a.querySelector('.st').textContent='🔒 Học xong bài '+(a.dataset.i-1)+' sẽ mở khóa bài này';return}
     if(a.dataset.st==='lead'){e.preventDefault();var href=a.getAttribute('href');leadForm('Bài '+a.dataset.i,function(){location.href=href},true)}};
   track('hub');
   return;
@@ -232,6 +232,6 @@ $$('.vc button').forEach(function(b){b.classList.toggle('on',b.dataset.v===voice
 updPts();$('#str').textContent=streak();
 render();track('bai-'+LK);
 var stt=status(T.lv,T.i,T.free);
-if(stt==='prev'){var ov=document.createElement('div');ov.className='ov';ov.innerHTML='<div class="gate"><div class="gh"><span class="lk">🔒</span><div><b>Bài này chưa mở</b><small>'+esc(T.lvname)+' · Bài '+T.i+'</small></div></div><div class="gb"><p>Bạn học xong <b>Bài '+(T.i-1)+'</b> thì bài này sẽ tự mở nhé. Học theo thứ tự giúp bạn nhớ từ lâu hơn.</p><a class="sub" style="display:grid;place-items:center;text-decoration:none" href="../'+T.prev+'/">Đến Bài '+(T.i-1)+' →</a><a class="alt" href="../../#'+T.lv+'">← Về danh sách bài</a></div></div>';document.body.appendChild(ov)}
+if(stt==='prev'){var ov=document.createElement('div');ov.className='ov';ov.innerHTML='<div class="gate"><div class="gh"><span class="lk">🔒</span><div><b>Bài này chưa mở</b><small>'+esc(T.lvname)+' · Bài '+T.i+'</small></div></div><div class="gb"><p>Học xong <b>Bài '+(T.i-1)+'</b> sẽ mở khóa bài này. Học theo thứ tự giúp bạn nhớ từ lâu hơn.</p><a class="sub" style="display:grid;place-items:center;text-decoration:none" href="../'+T.prev+'/">Đến Bài '+(T.i-1)+' →</a><a class="alt" href="../../#'+T.lv+'">← Về danh sách bài</a></div></div>';document.body.appendChild(ov)}
 else if(stt==='lead')leadForm(T.lvname+' · Bài '+T.i,function(){},false);
 })();
