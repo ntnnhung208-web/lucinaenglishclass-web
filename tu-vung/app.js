@@ -1,6 +1,7 @@
 /* LEC · Từ vựng theo chủ đề (lucinaenglishclass.com/tu-vung/)
    Quy tắc mở bài: 3 bài đầu mỗi level miễn phí; học xong bài trước mới mở bài sau;
-   từ bài 4 cần điền tên + SĐT một lần (gửi về trang quản trị, mục leads, mode "tu-vung"). */
+   từ bài 4 cần điền họ tên, email, SĐT, mục đích học (gửi về trang quản trị, mục leads, mode "tu-vung").
+   Phiên học giữ 7 ngày kể từ lần học gần nhất; quá 7 ngày không học thì phải đăng nhập lại. */
 (function(){
 var API='https://script.google.com/macros/s/AKfycbyxXfof9UydVQtVo5PqzDZmkCqo0l1NtgxZ1pJbP7dhLtLbmv2dUHMa3fWDbkyAVU1O5w/exec';
 var E4B='https://e4b.lucinaenglishclass.com/?utm_source=tu-vung&utm_medium=web&utm_campaign=';
@@ -18,7 +19,10 @@ var KEY='lec_tv';
 function get(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
 var S=get();S.done=S.done||{};S.pts=S.pts||0;S.heard=S.heard||{};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function isLead(){if(S.lead)return true;try{if(localStorage.getItem('lec_tl_me')){S.lead=1;save();return true}}catch(e){}return false}
+var WEEK=7*864e5;
+function isLead(){return !!(S.acc&&S.acc.email&&Date.now()-(S.acc.t||0)<=WEEK)}
+function expired(){return !!(S.acc&&S.acc.email&&Date.now()-(S.acc.t||0)>WEEK)}
+function touchAcc(){if(isLead()){S.acc.t=Date.now();save()}}
 function dkey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function yest(){var y=new Date();y.setDate(y.getDate()-1);return dkey(y)}
 function touchStreak(){var t=dkey(new Date());if(S.last===t)return;S.streak=(S.last===yest())?(S.streak||0)+1:1;S.last=t;save()}
@@ -38,26 +42,29 @@ function track(campaign){post(Object.assign({action:'visits',id:uid(),vid:vid},v
 
 /* ---------- khung điền thông tin mở khóa ---------- */
 function leadForm(label,onOk,canClose){
+  var re=expired(),A=S.acc||{};
   var ov=document.createElement('div');ov.className='ov';
-  ov.innerHTML='<form class="gate" novalidate><div class="gh"><span class="lk">🔑</span><div><b>Mở khóa miễn phí toàn bộ bài học</b><small>'+esc(label)+'</small></div></div>'+
-  '<div class="gb"><p>Bạn đã học xong 3 bài trải nghiệm. Điền thông tin một lần là mở tiếp các bài sau, <b>hoàn toàn miễn phí</b>. Cô Lucy và trợ giảng có thể nhắn Zalo gợi ý lộ trình hợp với bạn.</p>'+
-  '<label>Họ và tên<input name="name" autocomplete="name" required></label>'+
+  var goals=['Giao tiếp đời sống, du lịch','Công việc, phỏng vấn, thăng tiến','Định cư, du học','Thi chứng chỉ (IELTS, TOEIC…)','Sửa phát âm','Mất gốc, học lại từ đầu','Cho con học'];
+  ov.innerHTML='<form class="gate" novalidate><div class="gh"><span class="lk">'+(re?'⏰':'🔑')+'</span><div><b>'+(re?'Đăng nhập lại để học tiếp':'Mở khóa miễn phí toàn bộ bài học')+'</b><small>'+esc(label)+'</small></div></div>'+
+  '<div class="gb"><p>'+(re?'Đã hơn <b>7 ngày</b> bạn chưa vào học nên phiên học đã hết hạn. Nhập lại email và số điện thoại để học tiếp, tiến độ cũ vẫn được giữ nguyên.':'Bạn đã học xong 3 bài trải nghiệm. Điền thông tin là mở tiếp các bài sau, <b>hoàn toàn miễn phí</b>. Phiên học giữ trong <b>7 ngày</b> kể từ lần học gần nhất, cứ học đều là không phải đăng nhập lại.')+'</p>'+
+  (re?'':'<label>Họ và tên<input name="name" autocomplete="name" required></label>')+
+  '<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>'+
   '<label>Số điện thoại (Zalo)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>'+
-  '<label>Bạn học tiếng Anh để làm gì?<select name="goal" required><option value="">Chọn mục đích học</option><option>Giao tiếp đời sống, du lịch</option><option>Công việc, phỏng vấn, thăng tiến</option><option>Định cư, du học</option><option>Sửa phát âm</option><option>Mất gốc, học lại từ đầu</option><option>Cho con học</option></select></label>'+
-  '<button type="submit" class="sub">🔓 Mở khóa và học tiếp</button><div class="er" role="alert"></div>'+
+  (re?'':'<label>Nhu cầu học tiếng Anh<select name="goal" required><option value="">Chọn nhu cầu của bạn</option>'+goals.map(function(g){return '<option>'+g+'</option>'}).join('')+'</select></label>')+
+  '<button type="submit" class="sub">'+(re?'🔓 Đăng nhập và học tiếp':'🔓 Mở khóa và học tiếp')+'</button><div class="er" role="alert"></div>'+
   '<div class="pv"><span>🛡️</span><span>LEC chỉ dùng thông tin này để hỗ trợ việc học và tư vấn, không chia sẻ cho bên thứ ba.</span></div>'+
   '<a class="alt" href="'+(canClose?'#':'../../')+'">'+(canClose?'Để sau':'← Về danh sách bài')+'</a></div></form>';
   document.body.appendChild(ov);
   var f=ov.querySelector('form'),er=ov.querySelector('.er');
-  try{var me=JSON.parse(localStorage.getItem('lec_tl_me')||'null');if(me){f.name.value=me.name||'';f.phone.value=me.phone||''}}catch(e){}
   if(canClose)ov.querySelector('.alt').onclick=function(e){e.preventDefault();ov.remove()};
-  f.onsubmit=function(e){e.preventDefault();var d={name:f.name.value.trim(),phone:f.phone.value.replace(/[\s.\-]/g,''),goal:f.goal.value};
-    var bad=!d.name?'Bạn nhập họ tên giúp LEC nhé.':!/^(0|\+?84)\d{9,10}$/.test(d.phone)?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!d.goal?'Bạn chọn mục đích học nhé.':'';
+  f.onsubmit=function(e){e.preventDefault();
+    var d={name:re?(A.name||''):f.name.value.trim(),email:f.email.value.trim().toLowerCase(),phone:f.phone.value.replace(/[\s.\-]/g,''),goal:re?(A.goal||''):f.goal.value};
+    var bad=!re&&!d.name?'Bạn nhập họ tên giúp LEC nhé.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email)?'Email chưa đúng, bạn kiểm tra lại nhé.':!/^(0|\+?84)\d{9,10}$/.test(d.phone)?'Số điện thoại chưa đúng, bạn kiểm tra lại nhé.':!re&&!d.goal?'Bạn chọn nhu cầu học nhé.':'';
     if(bad){er.textContent=bad;er.style.display='block';return}
-    var b=f.querySelector('.sub');b.disabled=true;b.textContent='Đang mở khóa…';
-    post({action:'leads',id:uid(),vid:vid,mode:'tu-vung',name:d.name,phone:d.phone,course:'[Từ vựng theo chủ đề] Mở khóa · '+label+' · Mục tiêu: '+d.goal,visit:Object.assign({medium:'site:tu-vung',campaign:'mo-khoa'},visit)}).catch(function(){})
-    .finally(function(){S.lead=1;save();try{localStorage.setItem('lec_tl_me',JSON.stringify(d))}catch(e){}ov.remove();onOk&&onOk()})};
-  setTimeout(function(){f.name.focus()},50);
+    var b=f.querySelector('.sub');b.disabled=true;b.textContent=re?'Đang đăng nhập…':'Đang mở khóa…';
+    post({action:'leads',id:uid(),vid:vid,mode:'tu-vung',name:d.name,phone:d.phone,email:d.email,course:'[Từ vựng theo chủ đề] '+(re?'Đăng nhập lại':'Mở khóa')+' · '+label+' · Email: '+d.email+' · Nhu cầu: '+d.goal,visit:Object.assign({medium:'site:tu-vung',campaign:re?'dang-nhap-lai':'mo-khoa'},visit)}).catch(function(){})
+    .finally(function(){d.t=Date.now();S.acc=d;save();try{localStorage.setItem('lec_tl_me',JSON.stringify({name:d.name,phone:d.phone}))}catch(e){}ov.remove();onOk&&onOk()})};
+  setTimeout(function(){(f.name||f.email).focus()},50);
 }
 
 /* =================== TRANG DANH SÁCH =================== */
@@ -71,7 +78,7 @@ if(window.HUB){
       return '<button class="tab'+(l.k===cur?' on':'')+'" data-k="'+l.k+'" style="--tc:'+l.c+'"><b>'+esc(l.name)+'</b><small>'+esc(l.sub)+'</small></button>'}).join('');
     var L=H.levels.filter(function(l){return l.k===cur})[0];
     $('#lgrid').innerHTML=L.lessons.map(function(x){var st=status(L.k,x.i,H.free),dd=S.done[L.k+'-'+x.i];
-      var right=dd?'<span class="stars-s">'+'★'.repeat(dd.s)+'</span> '+dd.p+'%':st==='open'?'Học ngay →':st==='lead'?'🔑 Mở khóa miễn phí':'🔒 Học xong bài '+(x.i-1)+' sẽ mở khóa';
+      var right=dd?'<span class="stars-s">'+'★'.repeat(dd.s)+'</span> '+dd.p+'%':st==='open'?'Học ngay →':st==='lead'?(expired()?'⏰ Đăng nhập lại để học':'🔑 Mở khóa miễn phí'):'🔒 Học xong bài '+(x.i-1)+' sẽ mở khóa';
       return '<a class="lc'+(st==='prev'?' lk':'')+(st==='lead'?' lead':'')+'" style="--tc:'+L.c+'" href="'+(st==='prev'?'#'+L.k:L.k+'/'+x.slug+'/')+'" data-st="'+st+'" data-i="'+x.i+'">'+
         (x.i<=H.free?'<span class="free">Miễn phí</span>':'')+'<span class="n">Bài '+x.i+'</span><span class="en">'+esc(x.en)+'</span><span class="vi">'+esc(x.vi)+'</span>'+
         '<span class="ft"><span>'+x.w+' từ · '+x.s+' câu mẫu</span><span class="st">'+right+'</span></span></a>'}).join('')||'<p>Đang cập nhật.</p>';
@@ -195,7 +202,7 @@ function render(){
   else if(s.t==='res'){
     var qsc=SC.map(function(x,k){return /pick|listen|fillq|self/.test(x.t)?(R[k]||0):null}).filter(function(v){return v!==null});
     var p=Math.round(qsc.reduce(function(a,b){return a+b},0)/qsc.length),st=p>=90?3:p>=70?2:1;
-    var prev=S.done[LK],bonus=prev?0:10+(st===3?5:0);S.pts+=bonus;S.done[LK]={p:Math.max(p,prev?prev.p:0),s:Math.max(st,prev?prev.s:0),t:Date.now()};touchStreak();save();updPts();$('#str').textContent=streak();
+    var prev=S.done[LK],bonus=prev?0:10+(st===3?5:0);S.pts+=bonus;S.done[LK]={p:Math.max(p,prev?prev.p:0),s:Math.max(st,prev?prev.s:0),t:Date.now()};touchStreak();touchAcc();save();updPts();$('#str').textContent=streak();
     var wr=Object.keys(wrong),nextSt=T.next?status(T.lv,T.i+1,T.free):null;
     nx.innerHTML=T.next?'Bài tiếp theo →':'Về danh sách bài';
     scr.innerHTML='<div class="res"><div><div class="ring" style="--v:'+p+'"><div><span><b>'+p+'%</b><small>kết quả bài học</small></span></div></div><div class="stars">'+[1,2,3].map(function(z){return '<span class="'+(z<=st?'on':'')+'">★</span>'}).join('')+'</div></div>'+
@@ -234,4 +241,5 @@ render();track('bai-'+LK);
 var stt=status(T.lv,T.i,T.free);
 if(stt==='prev'){var ov=document.createElement('div');ov.className='ov';ov.innerHTML='<div class="gate"><div class="gh"><span class="lk">🔒</span><div><b>Bài này chưa mở</b><small>'+esc(T.lvname)+' · Bài '+T.i+'</small></div></div><div class="gb"><p>Học xong <b>Bài '+(T.i-1)+'</b> sẽ mở khóa bài này. Học theo thứ tự giúp bạn nhớ từ lâu hơn.</p><a class="sub" style="display:grid;place-items:center;text-decoration:none" href="../'+T.prev+'/">Đến Bài '+(T.i-1)+' →</a><a class="alt" href="../../#'+T.lv+'">← Về danh sách bài</a></div></div>';document.body.appendChild(ov)}
 else if(stt==='lead')leadForm(T.lvname+' · Bài '+T.i,function(){},false);
+else touchAcc();
 })();
