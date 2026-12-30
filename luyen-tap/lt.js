@@ -5,7 +5,8 @@ function close(){m.classList.remove('on');$('.fr',m).innerHTML=''}
 m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.cl'))close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-yt],[data-pl]');if(!b)return;
+  var b=e.target.closest('[data-yt],[data-pl],[data-fb]');if(!b)return;
+  if(b.dataset.fb){$('.box',m).className='box fb';$('.fr',m).innerHTML='<iframe src="https://www.facebook.com/plugins/video.php?href='+encodeURIComponent('https://www.facebook.com/reel/'+b.dataset.fb)+'&show_text=false&width=380" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; fullscreen" allowfullscreen scrolling="no"></iframe>';m.classList.add('on');return}
   var u,tall=false;
   if(b.dataset.yt){u='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';tall=b.dataset.tall==='1'}
   else u='https://www.youtube-nocookie.com/embed/videoseries?list='+b.dataset.pl+'&autoplay=1&rel=0&playsinline=1';
