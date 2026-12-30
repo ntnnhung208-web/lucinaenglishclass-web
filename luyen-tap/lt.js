@@ -1,0 +1,16 @@
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="box"><button class="cl" aria-label="Đóng">×</button><div class="fr"></div></div>';document.body.appendChild(m);
+function close(){m.classList.remove('on');$('.fr',m).innerHTML=''}
+m.addEventListener('click',function(e){if(e.target===m||e.target.closest('.cl'))close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-yt],[data-pl]');if(!b)return;
+  var u,tall=false;
+  if(b.dataset.yt){u='https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&rel=0&playsinline=1';tall=b.dataset.tall==='1'}
+  else u='https://www.youtube-nocookie.com/embed/videoseries?list='+b.dataset.pl+'&autoplay=1&rel=0&playsinline=1';
+  $('.box',m).className='box'+(tall?' tall':'');
+  $('.fr',m).innerHTML='<iframe src="'+u+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  m.classList.add('on');
+});
+})();

@@ -71,7 +71,7 @@ function leadForm(label,onOk,canClose){
 if(window.HUB){
   var H=window.HUB,cur=(location.hash||'').slice(1);
   if(!H.levels.some(function(l){return l.k===cur}))cur=H.levels[0].k;
-  var tot=0,dn=0,ws=0;H.levels.forEach(function(l){l.lessons.forEach(function(x){tot++;ws+=x.w;if(S.done[l.k+'-'+x.i])dn++})});
+  var tot=0,dn=0,ws=0;H.levels.forEach(function(l){l.lessons.forEach(function(x){tot++;if(S.done[l.k+'-'+x.i]){dn++;ws+=x.w}})});
   $('#kPts').textContent=S.pts||0;$('#kStr').textContent=streak();$('#kDone').textContent=dn;$('#kWords').textContent=ws;
   var draw=function(){
     $('#tabs').innerHTML=H.levels.map(function(l){var d=l.lessons.filter(function(x){return S.done[l.k+'-'+x.i]}).length;
