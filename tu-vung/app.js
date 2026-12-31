@@ -77,10 +77,10 @@ if(window.HUB){
     $('#tabs').innerHTML=H.levels.map(function(l){var d=l.lessons.filter(function(x){return S.done[l.k+'-'+x.i]}).length;
       return '<button class="tab'+(l.k===cur?' on':'')+'" data-k="'+l.k+'" style="--tc:'+l.c+'"><b>'+esc(l.name)+'</b><small>'+esc(l.sub)+'</small></button>'}).join('');
     var L=H.levels.filter(function(l){return l.k===cur})[0];
-    $('#lgrid').innerHTML=L.lessons.map(function(x){var st=status(L.k,x.i,H.free),dd=S.done[L.k+'-'+x.i];
+    $('#lgrid').innerHTML=L.lessons.map(function(x){var st=status(L.k,x.i,L.free||H.free),dd=S.done[L.k+'-'+x.i];
       var right=dd?'<span class="stars-s">'+'★'.repeat(dd.s)+'</span> '+dd.p+'%':st==='open'?'Học ngay →':st==='lead'?(expired()?'⏰ Đăng nhập lại để học':'🔑 Mở khóa miễn phí'):'🔒 Học xong bài '+(x.i-1)+' sẽ mở khóa';
       return '<a class="lc'+(st==='prev'?' lk':'')+(st==='lead'?' lead':'')+'" style="--tc:'+L.c+'" href="'+(st==='prev'?'#'+L.k:L.k+'/'+x.slug+'/')+'" data-st="'+st+'" data-i="'+x.i+'">'+
-        (x.i<=H.free?'<span class="free">Miễn phí</span>':'')+'<span class="n">Bài '+x.i+'</span><span class="en">'+esc(x.en)+'</span><span class="vi">'+esc(x.vi)+'</span>'+
+        (x.i<=(L.free||H.free)?'<span class="free">Miễn phí</span>':'')+'<span class="n">Bài '+x.i+'</span><span class="en">'+esc(x.en)+'</span><span class="vi">'+esc(x.vi)+'</span>'+
         '<span class="ft"><span>'+x.w+' từ · '+x.s+' câu mẫu</span><span class="st">'+right+'</span></span></a>'}).join('')||'<p>Đang cập nhật.</p>';
   };
   draw();

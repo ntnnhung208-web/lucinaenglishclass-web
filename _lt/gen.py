@@ -71,7 +71,7 @@ def pcard(p):
 h=head('Luyện tập tiếng Anh miễn phí mỗi ngày · Cô Lucy · Lucina English Class','Từ vựng theo chủ đề, nghe chép chính tả, luyện nghe nói shadowing và chuỗi bài giảng miễn phí của Cô Lucy từ A0 đến B2.','')
 h+=hero('Miễn phí · Học mỗi ngày một chút','Luyện tiếng Anh <span>mỗi ngày</span> cùng Cô Lucy','Bốn công cụ miễn phí, học trên điện thoại cũng mượt. Mỗi ngày chỉ cần 10 phút: học từ, nghe chép, nói đuổi theo video.',True)
 h+='<div class="wrap"><div class="sec" style="margin-top:36px"><div class="tools">'
-tools=[('📚','Từ vựng theo chủ đề','Hình ảnh, phiên âm, giọng Mỹ, mẫu câu, chấm điểm sau mỗi màn. Lộ trình A1 đến B2.','/tu-vung/','#6D28B8','Học từ vựng →'),
+tools=[('📚','Từ vựng theo chủ đề','Hình ảnh, phiên âm, giọng Mỹ, mẫu câu, chấm điểm sau mỗi màn. Lộ trình A0 đến B2.','/tu-vung/','#6D28B8','Học từ vựng →'),
 ('✍️','Nghe chép chính tả','Nghe từng câu rồi gõ lại. Đúng thì sang câu tiếp, sai thì thấy ngay từ nào chưa đúng.','/luyen-tap/nghe-chep/','#0E7C86','Bắt đầu nghe chép →'),
 ('🗣️','Luyện nghe nói (shadowing)','Nghe người bản xứ rồi nói đuổi theo. Có 4 bước từ dễ đến khó theo phương pháp ALAS.','/luyen-tap/shadowing/','#C2410C','Luyện nói →'),
 ('🎓','Bài giảng miễn phí của Cô Lucy','Chuỗi bài từ con số 0 lên B2: chữ cái, phát âm, từ loại, ngữ pháp nền tảng.','/luyen-tap/bai-giang/','#1D4ED8','Xem bài giảng →'),
@@ -104,7 +104,7 @@ h+='</div>'+FOOT+'</body></html>'
 open(OUT+'bai-giang/index.html','w').write(h)
 
 # ---- SHADOWING ----
-h=head('Luyện nghe nói shadowing miễn phí · Nghe câu mẫu, nói đuổi, ghi âm so sánh · Cô Lucy','Công cụ shadowing miễn phí: nghe câu mẫu giọng Mỹ, nói đuổi theo, ghi âm giọng mình và so sánh. 252 câu từ A1 đến B2 theo 4 bước ALAS của Cô Lucy.','shadowing/')
+h=head('Luyện nghe nói shadowing miễn phí · Nghe câu mẫu, nói đuổi, ghi âm so sánh · Cô Lucy','Công cụ shadowing miễn phí: nghe câu mẫu giọng Mỹ, nói đuổi theo, ghi âm giọng mình và so sánh. 252 câu từ A0 đến B2 theo 4 bước ALAS của Cô Lucy.','shadowing/')
 h+=hero('Miễn phí · 10 phút mỗi ngày','Luyện nghe nói <span>shadowing</span>','Nghe một câu, nói đuổi theo ngay, rồi ghi âm giọng mình để so với bản gốc. Chọn cấp độ, chọn chủ đề và bắt đầu.',True)
 h+='<div class="wrap"><div class="sec" style="margin-top:30px"><div class="shd" id="shd"></div></div>'
 h+='<div class="sec"><div class="sec-h"><div><h2 class="sec-t">Shadowing là gì? 4 bước theo ALAS</h2><p>Làm lần lượt từ bước 1 cho mỗi chủ đề.</p></div></div><div class="steps4">'
