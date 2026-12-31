@@ -14,7 +14,7 @@ def head(title,desc,path,css_extra=''):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/tu-vung/app.css?v=1798618728"><link rel="stylesheet" href="/luyen-tap/lt.css?v=7">
+<link rel="stylesheet" href="/tu-vung/app.css?v=1798618728"><link rel="stylesheet" href="/luyen-tap/lt.css?v=8">
 </head>
 <body>
 <header class="tv-h">
@@ -88,7 +88,7 @@ open(OUT+'index.html','w').write(h)
 
 # ---- BAI GIANG ----
 h=head('Bài giảng tiếng Anh miễn phí từ A0 đến B2 · Cô Lucy · Lucina English Class','Chuỗi bài giảng tiếng Anh miễn phí của Cô Lucy: bảng chữ cái, phát âm, từ loại, ngữ pháp nền tảng cho người mất gốc, cập nhật mỗi ngày.','bai-giang/')
-h+=hero('Miễn phí · Cập nhật mỗi ngày','Bài giảng <span>miễn phí</span> của Cô Lucy','Chuỗi Cô Lucy Cùng Bạn Từ A0 đến B2 trên fanpage: mỗi bài ngắn gọn, học từ chữ cái, phát âm đến ngữ pháp nền tảng cho người mất gốc.')
+h+=hero('Miễn phí · Cập nhật mỗi ngày','Bài giảng <span>miễn phí</span> của Cô Lucy','Chuỗi Cô Lucy Cùng Bạn Từ A0 đến B2 trên fanpage: mỗi bài ngắn gọn, học từ chữ cái, phát âm đến ngữ pháp nền tảng cho người mất gốc.',True)
 h+='<div class="wrap"><div class="sec" style="margin-top:36px"><div class="sec-h"><div><h2 class="sec-t">Lộ trình A0 đến B2: học theo thứ tự</h2><p>Bấm vào bài để xem ngay, bắt đầu từ Bài 1. Mỗi bài ngắn, xem xong làm lại bài tập trên web Luyện tập.</p></div><a class="chip o" href="https://www.facebook.com/colucye4b/reels/" target="_blank" rel="noopener" style="text-decoration:none">Fanpage Cô Lucy E4B →</a></div><div class="rgrid">'
 h+=rcard(RJ['intro'])
 for v in RJ['A']: h+=rcard(v)
@@ -105,7 +105,7 @@ open(OUT+'bai-giang/index.html','w').write(h)
 
 # ---- SHADOWING ----
 h=head('Luyện nghe nói shadowing miễn phí · Nghe câu mẫu, nói đuổi, ghi âm so sánh · Cô Lucy','Công cụ shadowing miễn phí: nghe câu mẫu giọng Mỹ, nói đuổi theo, ghi âm giọng mình và so sánh. 252 câu từ A1 đến B2 theo 4 bước ALAS của Cô Lucy.','shadowing/')
-h+=hero('Miễn phí · 10 phút mỗi ngày','Luyện nghe nói <span>shadowing</span>','Nghe một câu, nói đuổi theo ngay, rồi ghi âm giọng mình để so với bản gốc. Chọn cấp độ, chọn chủ đề và bắt đầu.')
+h+=hero('Miễn phí · 10 phút mỗi ngày','Luyện nghe nói <span>shadowing</span>','Nghe một câu, nói đuổi theo ngay, rồi ghi âm giọng mình để so với bản gốc. Chọn cấp độ, chọn chủ đề và bắt đầu.',True)
 h+='<div class="wrap"><div class="sec" style="margin-top:30px"><div class="shd" id="shd"></div></div>'
 h+='<div class="sec"><div class="sec-h"><div><h2 class="sec-t">Shadowing là gì? 4 bước theo ALAS</h2><p>Làm lần lượt từ bước 1 cho mỗi chủ đề.</p></div></div><div class="steps4">'
 for n,t,p in [('BƯỚC 1','Nghe hiểu','Đọc nghĩa tiếng Việt, nghe cả câu một lượt. Chưa cần nói.'),('BƯỚC 2','Bắt chước','Bật "Dừng sau mỗi câu". Nghe một câu rồi nói lại y hệt về âm, chỗ nhấn và ngữ điệu.'),('BƯỚC 3','Tái tạo','Bật "Nói đuổi": nói cùng lúc, chậm hơn người đọc một nhịp. Tắt phụ đề đi.'),('BƯỚC 4','Cá nhân hóa','Ghi âm giọng mình, nghe lại và so với bản gốc. Sau đó đổi từ của bạn vào câu mẫu.')]:
