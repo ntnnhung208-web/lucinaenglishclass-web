@@ -14,7 +14,7 @@ def head(title,desc,path,css_extra=''):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/tu-vung/app.css?v=1798618728"><link rel="stylesheet" href="/luyen-tap/lt.css?v=3">
+<link rel="stylesheet" href="/tu-vung/app.css?v=1798618728"><link rel="stylesheet" href="/luyen-tap/lt.css?v=7">
 </head>
 <body>
 <header class="tv-h">
@@ -27,8 +27,9 @@ def head(title,desc,path,css_extra=''):
 FOOT='''<footer class="foot"><div class="wrap">© Lucina English Class · <a href="/">lucinaenglishclass.com</a> · Zalo tư vấn 0877.986.766</div></footer>
 <script src="/luyen-tap/lt.js?v=3"></script>
 '''
-def hero(eb,h1,p):
-    return f'<section class="hub-hero"><div class="wrap"><span class="eb">{eb}</span><h1>{h1}</h1><p>{p}</p></div></section>\n'
+def hero(eb,h1,p,img=False):
+    ph='<img class="hp" src="/assets/lucy-avatar.jpg" alt="Cô Lucy" width="240" height="240">' if img else ''
+    return f'<section class="hub-hero{" hp-on" if img else ""}"><div class="wrap"><div class="ht"><span class="eb">{eb}</span><h1>{h1}</h1><p>{p}</p></div>{ph}</div></section>\n'
 def e4bbox(msg,campaign):
     return f'<div class="e4b big" style="margin-top:50px"><b>{msg[0]}</b><p>{msg[1]}</p><a href="{E4B}{campaign}" target="_blank" rel="noopener">Tìm hiểu khóa E4B →</a></div>'
 
@@ -68,7 +69,7 @@ def pcard(p):
 
 # ---- HUB ----
 h=head('Luyện tập tiếng Anh miễn phí mỗi ngày · Cô Lucy · Lucina English Class','Từ vựng theo chủ đề, nghe chép chính tả, luyện nghe nói shadowing và chuỗi bài giảng miễn phí của Cô Lucy từ A0 đến B2.','')
-h+=hero('Miễn phí · Học mỗi ngày một chút','Luyện tiếng Anh <span>mỗi ngày</span> cùng Cô Lucy','Bốn công cụ miễn phí, học trên điện thoại cũng mượt. Mỗi ngày chỉ cần 10 phút: học từ, nghe chép, nói đuổi theo video.')
+h+=hero('Miễn phí · Học mỗi ngày một chút','Luyện tiếng Anh <span>mỗi ngày</span> cùng Cô Lucy','Bốn công cụ miễn phí, học trên điện thoại cũng mượt. Mỗi ngày chỉ cần 10 phút: học từ, nghe chép, nói đuổi theo video.',True)
 h+='<div class="wrap"><div class="sec" style="margin-top:36px"><div class="tools">'
 tools=[('📚','Từ vựng theo chủ đề','Hình ảnh, phiên âm, giọng Mỹ, mẫu câu, chấm điểm sau mỗi màn. Lộ trình A1 đến B2.','/tu-vung/','#6D28B8','Học từ vựng →'),
 ('✍️','Nghe chép chính tả','Nghe từng câu rồi gõ lại. Đúng thì sang câu tiếp, sai thì thấy ngay từ nào chưa đúng.','/luyen-tap/nghe-chep/','#0E7C86','Bắt đầu nghe chép →'),

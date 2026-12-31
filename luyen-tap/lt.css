@@ -106,3 +106,7 @@
 .yc .yt small{display:block;color:#C2410C;font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
 @media(max-width:900px){.ygrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.ygrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.yc .yt{font-size:13.5px;padding:8px 10px 10px}}
+.hub-hero.hp-on .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.hub-hero .ht{flex:1;min-width:0}
+.hub-hero .hp{flex:none;width:210px;height:210px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+@media(max-width:700px){.hub-hero.hp-on .wrap{gap:12px}.hub-hero .hp{width:96px;height:96px;border-width:3px}}
