@@ -21,7 +21,7 @@ def head(title,desc,path,css_extra=''):
   <a class="logo" href="/" aria-label="Lucina English Class"><img src="/assets/lec-logo.png" alt="Lucina English Class"></a>
   <div class="t">Luyện tập miễn phí<small>Cùng Cô Lucy</small></div>
   <a class="chip" href="/luyen-tap/" style="text-decoration:none">Menu luyện tập</a>
-  <a class="chip o" href="{E4B}header" target="_blank" rel="noopener" style="text-decoration:none">Khóa E4B →</a>
+  <a class="chip o" href="{E4B}header" target="_blank" rel="noopener" style="text-decoration:none">Tìm hiểu khóa E4B →</a>
 </header>
 '''
 FOOT='''<footer class="foot"><div class="wrap">© Lucina English Class · <a href="/">lucinaenglishclass.com</a> · Zalo tư vấn 0877.986.766</div></footer>
