@@ -14,7 +14,7 @@ def head(title,desc,path,css_extra=''):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/tu-vung/app.css?v=1798618728"><link rel="stylesheet" href="/luyen-tap/lt.css?v=8">
+<link rel="stylesheet" href="/tu-vung/app.css?v=1798690002"><link rel="stylesheet" href="/luyen-tap/lt.css?v=9">
 </head>
 <body>
 <header class="tv-h">
@@ -28,7 +28,7 @@ FOOT='''<footer class="foot"><div class="wrap">© Lucina English Class · <a hre
 <script src="/luyen-tap/lt.js?v=3"></script>
 '''
 def hero(eb,h1,p,img=False):
-    ph='<img class="hp" src="/assets/lucy-avatar.jpg" alt="Cô Lucy" width="240" height="240">' if img else ''
+    ph='<img class="hp" src="/assets/lucy-hero.jpg" alt="Cô Lucy" width="320" height="400">' if img else ''
     return f'<section class="hub-hero{" hp-on" if img else ""}"><div class="wrap"><div class="ht"><span class="eb">{eb}</span><h1>{h1}</h1><p>{p}</p></div>{ph}</div></section>\n'
 def e4bbox(msg,campaign):
     return f'<div class="e4b big" style="margin-top:50px"><b>{msg[0]}</b><p>{msg[1]}</p><a href="{E4B}{campaign}" target="_blank" rel="noopener">Tìm hiểu khóa E4B →</a></div>'
